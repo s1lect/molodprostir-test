@@ -60,6 +60,7 @@
     ".ach-m{width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 210deg,var(--a),var(--b),var(--a));box-shadow:0 0 22px var(--g)}" +
     ".ach-m span{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;background:#141C5C;color:var(--a)}" +
     ".ach-m svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+    ".ach-m.img{width:3.8rem;height:3.8rem;border-radius:28%;padding:3px;flex:none}.ach-m.img img{width:100%;height:100%;border-radius:25%;object-fit:cover;display:block}" +
     ".ach-t small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#DAF767}" +
     ".ach-t b{display:block;font-family:Unbounded,'Arial Black',sans-serif;font-size:.98rem;line-height:1.25;margin:.15rem 0}" +
     ".ach-t i{display:block;font-style:normal;font-size:.82rem;opacity:.8}" +
@@ -80,7 +81,7 @@
     var c = TIERS[a.ryven] || TIERS.bronza;
     t.style.setProperty("--a", c[0]); t.style.setProperty("--b", c[1]); t.style.setProperty("--g", c[2]);
     var baly = (A.ryvni[a.ryven] || {}).baly || 0;
-    t.innerHTML = '<div class="ach-m"><span><svg viewBox="0 0 24 24">' + (Z[a.znak] || Z.trophy || "") + '</svg></span></div>' +
+    t.innerHTML = (a.ikonka ? '<div class="ach-m img"><img src="' + a.ikonka + '" alt=""></div>' : '<div class="ach-m"><span><svg viewBox="0 0 24 24">' + (Z[a.znak] || Z.trophy || "") + '</svg></span></div>') +
       '<div><small>Досягнення розблоковано</small><b></b><i>+' + baly + ' ' + pl(baly, "бал", "бали", "балів") + (window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya() ? ' вам і простору' : ' для простору') + '</i></div>';
     t.querySelector("b").textContent = a.nazva;
     box.appendChild(t);

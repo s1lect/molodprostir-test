@@ -127,6 +127,9 @@
   .ruch[aria-pressed="true"] { border-style: solid; border-color: var(--sun); background: rgba(255, 201, 60, .16); color: var(--sun); }
   .drow.auto .dctl.lock > :not(.ruch):not(.st) { opacity: .35; pointer-events: none; }
   @media (max-width: 640px) { .xform { grid-template-columns: 1fr; } .xi { grid-template-columns: auto 1fr; } .xi .acts { grid-column: 1 / -1; justify-content: flex-start; } .switch { display: flex; border-radius: 22px; } .switch button { flex: 1 1 30%; padding: .5rem .6rem; font-size: .9rem; border-radius: 16px; } .ak-bar .tabs { width: 100%; } }
+  .dmed.img { width: 3.2rem; height: 3.2rem; padding: 3px; border-radius: 28%; }
+  .dmed.img::before { display: none; }
+  .dmed.img img { position: relative; width: 100%; height: 100%; border-radius: 25%; object-fit: cover; display: block; }
   .drows { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
   .drow { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: .85rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
   .drow.got { border-color: rgba(218, 247, 103, .5); background: rgba(218, 247, 103, .08); }
@@ -277,9 +280,9 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="dani.js?v=20261214t3"></script>
-<script src="dosyagnennia.js?v=20261214t3"></script>
-<script src="dosyagnennia-znaky.js?v=20261214t3"></script>
+<script src="dani.js?v=20261214t4"></script>
+<script src="dosyagnennia.js?v=20261214t4"></script>
+<script src="dosyagnennia-znaky.js?v=20261214t4"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -537,7 +540,7 @@
     var li = el("li", "drow" + (auto ? " auto" : "")), c = TC[a.ryven] || TC.bronza, tsil = a.tsil || 1;
     var ruchne = !!p.ruchne;
     li.style.setProperty("--a", c[0]); li.style.setProperty("--b", c[1]);
-    var m = el("div", "dmed"); m.innerHTML = '<svg viewBox="0 0 24 24">' + (ZN[a.znak] || "") + "</svg>"; li.appendChild(m);
+    var m = el("div", "dmed" + (a.ikonka ? " img" : "")); if (a.ikonka) m.innerHTML = '<img src="' + a.ikonka + '" alt="" loading="lazy">'; else m.innerHTML = '<svg viewBox="0 0 24 24">' + (ZN[a.znak] || "") + "</svg>"; li.appendChild(m);
     var t = el("div"); t.appendChild(el("b", "", a.nazva)); t.appendChild(el("small", "", a.opys));
     t.appendChild(el("em", "", ((AD.ryvni[a.ryven] || {}).nazva || "") + " · +" + ((AD.ryvni[a.ryven] || {}).baly || 0) + " балів" + (a.sekret ? " · секретне" : "") + (auto ? " · " + (DZH[a.dzherelo] || "автоматичне") : "")));
     li.appendChild(t);
