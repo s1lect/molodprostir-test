@@ -75,9 +75,11 @@
     iskra: [1, 2, 3, 4].map(function (n) { return "img/khto-ty/karta-iskra-" + n + ".jpg"; }),
     dusha: ["img/khto-ty/karta-dusha-1.jpg"], tvorets: ["img/khto-ty/karta-tvorets-1.jpg"],
     mozok: ["img/khto-ty/karta-mozok-1.jpg"], doslidnyk: ["img/khto-ty/karta-doslidnyk-1.jpg"],
-    opora: ["img/khto-ty/karta-opora-1.jpg"]
+    opora: ["img/khto-ty/karta-opora-1.jpg"],
+    kapitan: ["img/khto-ty/karta-kapitan-1.jpg"], holos: ["img/khto-ty/karta-holos-1.jpg"], myrotvorets: ["img/khto-ty/karta-myrotvorets-1.jpg"],
+    tekhnomah: ["img/khto-ty/karta-tekhnomah-1.jpg"], enerhiia: ["img/khto-ty/karta-enerhiia-1.jpg"], mriinyk: ["img/khto-ty/karta-mriinyk-1.jpg"]
   };
-  var KV = [338, 1281, 400, 401], KV_OSOBLYVI = { "img/khto-ty/karta-opora-1.jpg": [342, 1252, 396, 414] };
+  var KV = [338, 1281, 400, 401], KV_OSOBLYVI = {"img/khto-ty/karta-kapitan-1.jpg": [339, 1250, 397, 395], "img/khto-ty/karta-holos-1.jpg": [346, 1280, 384, 402], "img/khto-ty/karta-myrotvorets-1.jpg": [341, 1279, 394, 406], "img/khto-ty/karta-tekhnomah-1.jpg": [335, 1273, 402, 410], "img/khto-ty/karta-enerhiia-1.jpg": [344, 1279, 385, 400], "img/khto-ty/karta-mriinyk-1.jpg": [338, 1247, 402, 398], "img/khto-ty/karta-opora-1.jpg": [342, 1252, 396, 414]};
   function kartaDlia(typ) {
     var k = KARTY[typ]; if (!k) return "";
     var i = +(get("prostir-khto-v") || -1);
