@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script src="test-seredovyshche.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дошка оголошень Степанівки · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Дошка оголошень для всієї Степанівки від молодіжного простору «Повір у себе»: шукаю, пропоную, віддам, загубив.">
+<meta property="og:title" content="Дошка оголошень Степанівки · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Дошка оголошень для всієї Степанівки від молодіжного простору «Повір у себе»: шукаю, пропоную, віддам, загубив.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F5EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261214t2">
+<style>
+  body { --bg: #F2F5EE; }
+
+  body { background: radial-gradient(50rem 28rem at 100% 0%, rgba(143, 224, 198, .45), transparent 70%), #F2F5EE; }
+  .shapka { background: rgba(242, 245, 238, .86); }
+  .hero h1 em { color: #1E9C72; }
+  .ds-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.8rem 0 0; }
+  .ds-f { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .ds-f button { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: .42rem .9rem; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .ds-f button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .board { position: relative; margin-top: 1.4rem; padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: 28px; border: 12px solid #B9824F;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .12) 0 2px, transparent 3px) 0 0 / 23px 19px, radial-gradient(circle at 70% 60%, rgba(0, 0, 0, .1) 0 2px, transparent 3px) 0 0 / 29px 31px, linear-gradient(135deg, #D9A46B, #C98E55);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .25), 0 30px 60px -30px rgba(27, 37, 89, .6); }
+  .pins { columns: 3 16rem; column-gap: 1.4rem; }
+  .ad { --r: 1deg; position: relative; break-inside: avoid; margin: 0 0 1.6rem; padding: 1.5rem 1.2rem 1.1rem; background: #FFFDF6; border-radius: 6px; transform: rotate(var(--r)); box-shadow: 0 16px 22px -14px rgba(0, 0, 0, .55); animation: rv .7s var(--ease) both; animation-delay: var(--d, 0s); }
+  .ad::before { content: ""; position: absolute; top: -9px; left: 50%; width: 1.3rem; height: 1.3rem; margin-left: -.65rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8, transparent 40%), var(--pin); box-shadow: 0 4px 6px rgba(0, 0, 0, .35); }
+  .ad .tag { display: inline-block; padding: .2rem .6rem; border-radius: 999px; background: var(--pin); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .ad p { margin: .7rem 0 .8rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .ad .ct { display: flex; align-items: center; gap: .4rem; padding: .55rem .7rem; border-radius: 10px; background: #F1F4FF; font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
+  .ad .ct svg { width: 1rem; height: 1rem; flex: none; }
+  .ad .mt { display: flex; justify-content: space-between; gap: .5rem; margin-top: .7rem; font-size: .78rem; opacity: .65; }
+  .board .empty { color: #fff; opacity: 1; }
+  .board .empty b { display: block; font-family: var(--display); font-size: 1.3rem; }
+  .rules { margin: 1.4rem 0 0; font-size: .9rem; opacity: .7; max-width: 70ch; }
+  .chk { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; }
+  .chk input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: var(--ink); }
+  .sent { padding: 1rem 1.2rem; border-radius: 16px; background: #E8FFF4; font-weight: 500; }
+
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір · Степанівка</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker rv"><i style="--k:var(--mint)"></i>Дошка оголошень</p>
+  <h1 class="rv" style="--d:.05s">Степанівка, <em>на зв'язку!</em></h1>
+  <p class="lead rv" style="--d:.1s">Шукаєте репетитора, віддаєте книжки, загубили ключі чи кличете на толоку? Розмістіть оголошення для всієї громади. Його перегляне адмін простору, і воно висітиме до кінця обраного терміну.</p>
+  <div class="ds-bar rv" style="--d:.15s"><div class="ds-f" id="f"></div><button class="btn" type="button" id="add"></button></div>
+</div></section>
+<section><div class="wrap">
+  <div class="board"><div class="pins" id="pins"><p class="loading" style="color:#fff">Завантажуємо оголошення…</p></div></div>
+  <p class="rules">Правила: без реклами ставок і чужих особистих даних, лише доброзичливо. Контакт, який ви вкажете, побачать усі відвідувачі сайту.</p>
+</div></section>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Степанівський ліцей · Степанівка, Сумщина</small></span>
+    <a href="index.html">← На головну</a>
+  </div>
+</footer>
+<script src="dani.js?v=20261214t2"></script>
+<script src="dosyagnennia.js?v=20261214t2"></script>
+<script src="dosyagnennia-znaky.js?v=20261214t2"></script>
+<script src="pashalky.js?v=20261214t2"></script>
+<script src="akaunt.js?v=20261214t2"></script>
+<script src="menu.js?v=20261214t2"></script>
+<script src="spilne.js?v=20261214t2"></script>
+<script>
+(function () {
+
+  var el = S.el;
+  var KAT = [["Шукаю", "#2B3FD6"], ["Пропоную", "#1E9C72"], ["Подія", "#FF5C8A"], ["Загубив / знайшов", "#E08A00"], ["Віддам", "#7A4BD6"], ["Інше", "#5A6290"]];
+  var COL = {}; KAT.forEach(function (k) { COL[k[0]] = k[1]; });
+  var all = [], cur = "";
+  document.getElementById("add").innerHTML = S.ic("plus") + "Додати оголошення";
+  var f = document.getElementById("f");
+  [["", "Усі"]].concat(KAT.map(function (k) { return [k[0], k[0]]; })).forEach(function (k) {
+    var b = el("button", "", k[1]); b.type = "button"; b.setAttribute("aria-pressed", String(k[0] === cur));
+    b.addEventListener("click", function () { cur = k[0]; f.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); render(); });
+    f.appendChild(b);
+  });
+  function render() {
+    var p = document.getElementById("pins"); p.innerHTML = "";
+    var list = all.filter(function (x) { return !cur || x.kat === cur; });
+    if (!list.length) { p.style.columns = "auto"; var e = el("div", "empty"); e.appendChild(el("b", "", all.length ? "У цій категорії поки порожньо" : "Дошка чекає на перше оголошення 📌")); e.appendChild(el("p", "", "Додайте своє, щоб громада дізналася.")); p.appendChild(e); return; }
+    p.style.columns = "";
+    list.forEach(function (x, i) {
+      var a = el("article", "ad");
+      a.style.setProperty("--pin", COL[x.kat] || "#5A6290");
+      a.style.setProperty("--r", ((i * 53 % 5) - 2) * .7 + "deg");
+      a.style.setProperty("--d", Math.min(i, 12) * .05 + "s");
+      a.appendChild(el("span", "tag", x.kat || "Інше"));
+      a.appendChild(el("p", "", x.tekst));
+      if (x.kontakt) { var c = el("div", "ct"); c.innerHTML = S.ic("phone"); c.appendChild(document.createTextNode(x.kontakt)); a.appendChild(c); }
+      var mt = el("div", "mt"); mt.appendChild(el("span", "", (x.vid || "Мешканець громади") + " · " + S.tomu(x.koly)));
+      if (x.do) mt.appendChild(el("span", "", "до " + S.koly(x.do)));
+      a.appendChild(mt); p.appendChild(a);
+    });
+  }
+  function load() { S.get("dopysy", "&typ=ogoloshennia").then(function (j) { if (j && j.ok) { all = j.dopysy; render(); } else if (!S.apiOk) render(); }); }
+  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+  document.getElementById("add").addEventListener("click", function () {
+    S.modal("Нове оголошення", function (c, close) {
+      var fm = el("form"); fm.noValidate = true;
+      var fs = el("fieldset", "chips"); fs.appendChild(el("legend", "", "Що це за оголошення?"));
+      KAT.forEach(function (k, i) { var l = el("label"), r = el("input"); r.type = "radio"; r.name = "kat"; r.value = k[0]; if (!i) r.checked = true; l.appendChild(r); l.appendChild(el("span", "", k[0])); fs.appendChild(l); });
+      fm.appendChild(fs);
+      var t = S.field(fm, "Текст оголошення", "tekst", "textarea", { max: 1000, ph: "Коротко й зрозуміло: що, де, коли" });
+      var u = window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya();
+      var vid = S.field(fm, "Ваше ім'я", "imia", "text", { max: 60 }); if (u) vid.value = u.imia;
+      var kt = S.field(fm, "Як з вами зв'язатися", "kontakt", "text", { max: 120, ph: "Телефон, Telegram чи Instagram", hint: "Цей контакт побачать усі відвідувачі сайту" });
+      var dni = S.field(fm, "Скільки висітиме", "dni", "select", { options: [["7", "Тиждень"], ["14", "Два тижні"], ["30", "Місяць"]] }); dni.value = "14";
+      var ch = el("label", "chk"), cb = el("input"); cb.type = "checkbox"; ch.appendChild(cb); ch.appendChild(el("span", "", "Я погоджуюся, що текст і контакт будуть видні всім на сайті")); fm.appendChild(ch);
+      var hp = S.honey(fm);
+      var b = el("button", "btn", "Надіслати на перевірку"); b.type = "submit"; fm.appendChild(b);
+      var st = el("p", "status"); fm.appendChild(st);
+      fm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (t.value.trim().length < 10) { st.textContent = "Опишіть трохи детальніше"; t.focus(); return; }
+        if (!kt.value.trim()) { st.textContent = "Вкажіть, як з вами зв'язатися"; kt.focus(); return; }
+        if (!cb.checked) { st.textContent = "Поставте позначку згоди"; return; }
+        b.disabled = true; st.textContent = "Надсилаємо…";
+        S.post({ a: "dopys", typ: "ogoloshennia", tekst: t.value.trim(), imia: vid.value.trim(), kontakt: kt.value.trim(), kat: fm.kat.value, dni: +dni.value, _honey: hp.value }).then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося надіслати"; return; }
+          fm.innerHTML = ""; fm.appendChild(el("p", "sent", "Готово! 📌 Оголошення з'явиться на дошці після перевірки адміном."));
+          setTimeout(close, 2600);
+        });
+      });
+      c.appendChild(fm);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

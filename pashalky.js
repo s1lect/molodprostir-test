@@ -100,13 +100,19 @@
     var line = toast(a);
     report(id).then(function (j) {
       if (!j || !j.ok) return;
-      line.textContent = j.pershyi ? "Ви знайшли першим! Досягнення відкрито для всього простору" : "Ви вже " + j.n + "-й, хто це знайшов";
+      line.textContent = j.pershyi ? "Ви знайшли першим! Досягнення відкрито для всього простору" : (+j.n > 0 ? "Ви вже " + j.n + "-й, хто це знайшов" : "Знахідку зараховано ✨");
     });
     try { window.dispatchEvent(new CustomEvent("pashalka", { detail: id })); } catch (e) {}
     if (id !== "vsevydiuche-oko" && list.filter(function (x) { return x !== "vsevydiuche-oko"; }).length >= 10) setTimeout(function () { znaishov("vsevydiuche-oko"); }, 1200);
   }
   window.PASHALKY = { znaishov: znaishov, mine: mine, prystrii: function () { return dev; },
-    toast: function (a, text) { var line = toast(a); if (text) line.textContent = text; } };
+    toast: function (a, text) { var line = toast(a); if (text) line.textContent = text; },
+    toastText: function (text, title) {
+      var line = toast({ nazva: title || "Готово!", ryven: "zoloto", znak: "trophy", id: "" });
+      line.textContent = text;
+      var sm = line.parentNode.querySelector("small"); if (sm) sm.textContent = "Молодіжний простір";
+      line.closest("a").removeAttribute("href");
+    } };
 
   /* ----- Час і дні ----- */
   var now = new Date(), h = now.getHours();

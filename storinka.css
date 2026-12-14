@@ -1,0 +1,83 @@
+/* Спільний стиль підсторінок сайту «Повір у себе» */
+:root {
+  --chalk: #EEF1FA; --ink: #1B2559; --cobalt: #2B3FD6; --sun: #FFC93C; --mint: #8FE0C6; --pink: #FF5C8A; --paper: #FFFFFF;
+  --lime: #DAF767; --coral: #FF8870; --night: #0D1446; --sand: #DCE3FB;
+  --display: "Unbounded", "Arial Black", sans-serif; --body: "Golos Text", "Segoe UI", Arial, sans-serif; --ease: cubic-bezier(.2, .8, .2, 1);
+  --wrap: 74rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; font-family: var(--body); font-size: 1.08rem; line-height: 1.55; color: var(--ink); background: var(--bg, var(--chalk)); overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+.hp { position: absolute; left: -9999px; }
+
+/* шапка */
+.shapka { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg, var(--chalk)), transparent 12%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(27, 37, 89, .08); }
+.shapka .wrap { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding-top: .75rem; padding-bottom: .75rem; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; min-width: 0; }
+.brand svg { width: 2.4rem; height: 2.4rem; flex: none; }
+.brand b { display: block; font-family: var(--display); font-size: .98rem; white-space: nowrap; }
+.brand small { display: block; font-size: .78rem; opacity: .65; white-space: nowrap; }
+.shapka-r { display: flex; align-items: center; gap: .5rem; }
+
+/* шапка сторінки */
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+.kicker { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.1rem; padding: .4rem .95rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: .85rem; }
+.kicker i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--k, var(--lime)); }
+.hero h1 { font-size: clamp(2.1rem, 6.4vw, 4.6rem); font-weight: 900; letter-spacing: -.015em; }
+.hero h1 em { font-style: normal; color: var(--accent, var(--cobalt)); }
+.hero .lead { max-width: 56ch; margin: 1.1rem 0 0; font-size: clamp(1.02rem, 1.6vw, 1.2rem); opacity: .85; }
+
+/* кнопки й форми */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .95rem 1.5rem; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s, filter .25s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(27, 37, 89, .6); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: wait; transform: none; }
+.btn.sun { background: var(--sun); color: var(--ink); }
+.btn.lime { background: var(--lime); color: var(--ink); }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn svg { width: 1.15rem; height: 1.15rem; }
+.field { display: grid; gap: .4rem; font-weight: 600; font-size: .95rem; }
+.field em { font-style: normal; font-weight: 400; font-size: .82rem; opacity: .65; }
+.field input, .field textarea, .field select { font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: .8rem 1rem; width: 100%; transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0; }
+.chips legend { padding: 0; margin-bottom: .5rem; font-weight: 600; font-size: .95rem; }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: inline-block; padding: .5rem 1.05rem; border-radius: 999px; border: 2px solid var(--ink); font-weight: 500; font-size: .95rem; background: #fff; transition: background .25s, color .25s, transform .3s var(--ease); }
+.chips input:checked + span { background: var(--ink); color: #fff; transform: scale(1.05) rotate(-2deg); }
+.chips input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 3px; }
+.status { margin: 0; min-height: 1.5em; font-weight: 500; }
+.card { background: #fff; border-radius: 26px; padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 30px 60px -40px rgba(27, 37, 89, .55); }
+.empty { padding: 3rem 1rem; text-align: center; opacity: .7; }
+.loading { padding: 2.5rem 1rem; text-align: center; opacity: .6; }
+
+/* модальне вікно */
+.mdl { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 1rem; background: rgba(13, 20, 70, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.mdl.on { opacity: 1; }
+.mdl-c { position: relative; width: min(32rem, 100%); max-height: calc(100vh - 2rem); overflow: auto; background: #fff; border-radius: 26px; padding: 1.6rem; transform: translateY(16px); transition: transform .45s var(--ease); }
+.mdl.on .mdl-c { transform: none; }
+.mdl-x { position: absolute; top: .9rem; right: .9rem; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 0; background: var(--chalk); font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+.mdl-c h2 { font-size: 1.35rem; margin: 0 2.5rem .4rem 0; }
+.mdl-c form { display: grid; gap: .9rem; margin-top: 1rem; }
+
+/* підвал */
+.pidval { margin-top: clamp(4rem, 9vw, 7rem); padding: 2.5rem 0 3.5rem; background: var(--ink); color: #fff; }
+.pidval .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; align-items: center; }
+.pidval a { color: var(--lime); }
+.pidval small { opacity: .7; }
+
+/* поява */
+.rv { animation: rv .8s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes rv { from { opacity: 0; transform: translateY(18px); } }
+@media (max-width: 600px) {
+  .brand small { display: none; }
+  .brand b { font-size: .88rem; }
+  .btn { padding: .85rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script src="test-seredovyshche.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стіна подяк · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Стіна подяк молодіжного простору «Повір у себе»: скажіть «дякую» тим, хто поруч.">
+<meta property="og:title" content="Стіна подяк · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Стіна подяк молодіжного простору «Повір у себе»: скажіть «дякую» тим, хто поруч.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF6EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261214t2">
+<style>
+  body { --bg: #FFF6EE; }
+
+  body { background: radial-gradient(50rem 28rem at 100% 0%, rgba(255, 92, 138, .22), transparent 70%), radial-gradient(40rem 26rem at 0% 30%, rgba(255, 201, 60, .25), transparent 70%), #FFF6EE; }
+  .shapka { background: rgba(255, 246, 238, .85); }
+  .hero h1 em { color: var(--pink); }
+  .st-top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.8rem; }
+  .st-cnt { font-weight: 600; opacity: .8; }
+  .st-cnt b { font-family: var(--display); font-size: 1.3rem; color: var(--pink); }
+  .wall { columns: 4 15rem; column-gap: 1.4rem; padding-top: 1rem; }
+  .note { --r: -1.5deg; position: relative; break-inside: avoid; margin: 0 0 1.8rem; padding: 1.6rem 1.3rem 1rem; border-radius: 4px 4px 22px 4px; background: var(--c); transform: rotate(var(--r)); box-shadow: 0 22px 30px -22px rgba(27, 37, 89, .55); transition: transform .4s var(--ease); animation: rv .7s var(--ease) both; animation-delay: var(--d, 0s); }
+  .note:hover { transform: rotate(0) scale(1.02); z-index: 2; }
+  .note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 5.5rem; height: 1.6rem; margin-left: -2.75rem; background: rgba(255, 255, 255, .55); transform: rotate(calc(var(--r) * -2)); box-shadow: 0 2px 4px rgba(0, 0, 0, .06); }
+  .note .to { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .65; margin-bottom: .3rem; }
+  .note p { margin: 0; font-family: "Caveat", cursive; font-size: 1.6rem; line-height: 1.2; white-space: pre-line; overflow-wrap: anywhere; }
+  .note .ft { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .9rem; font-size: .85rem; }
+  .note cite { font-style: normal; font-weight: 600; }
+  .note time { display: block; font-size: .75rem; opacity: .6; }
+  .hrt { display: inline-flex; align-items: center; gap: .35rem; border: 0; border-radius: 999px; padding: .35rem .7rem; background: rgba(255, 255, 255, .6); color: var(--ink); font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; transition: transform .2s; }
+  .hrt svg { width: 1rem; height: 1rem; }
+  .hrt.on { background: var(--pink); color: #fff; }
+  .hrt.on svg { fill: currentColor; }
+  .hrt.pop { animation: hp .5s var(--ease); }
+  @keyframes hp { 40% { transform: scale(1.35); } }
+  .sent { padding: 1rem 1.2rem; border-radius: 16px; background: #E8FFF4; font-weight: 500; }
+
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір · Степанівка</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker rv"><i style="--k:var(--pink)"></i>Стіна подяк</p>
+  <h1 class="rv" style="--d:.05s">Скажіть <em>«дякую»</em></h1>
+  <p class="lead rv" style="--d:.1s">Вчителю, другові, сусідці, волонтерам чи команді простору. Добре слово, сказане вголос, робить громаду теплішою. Кожну подяку перед публікацією читає адмін.</p>
+  <div class="st-top rv" style="--d:.15s"><button class="btn sun" type="button" id="write"></button><span class="st-cnt" id="cnt"></span></div>
+</div></section>
+<section><div class="wrap"><div class="wall" id="wall"><p class="loading">Завантажуємо подяки…</p></div></div></section>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Степанівський ліцей · Степанівка, Сумщина</small></span>
+    <a href="index.html">← На головну</a>
+  </div>
+</footer>
+<script src="dani.js?v=20261214t2"></script>
+<script src="dosyagnennia.js?v=20261214t2"></script>
+<script src="dosyagnennia-znaky.js?v=20261214t2"></script>
+<script src="pashalky.js?v=20261214t2"></script>
+<script src="akaunt.js?v=20261214t2"></script>
+<script src="menu.js?v=20261214t2"></script>
+<script src="spilne.js?v=20261214t2"></script>
+<script>
+(function () {
+
+  var el = S.el, pl = S.pl;
+  var COLS = ["#FFE27A", "#B9F0DD", "#FFC6D6", "#E9FF9A", "#FFD1C4", "#D6DEFF"];
+  document.getElementById("write").innerHTML = S.ic("heart") + "Написати подяку";
+  function liked() { try { return JSON.parse(localStorage.getItem("prostir-serdechka")) || {}; } catch (e) { return {}; } }
+  function render(list) {
+    var w = document.getElementById("wall"); w.innerHTML = "";
+    document.getElementById("cnt").innerHTML = "<b>" + list.length + "</b> " + pl(list.length, "подяка", "подяки", "подяк") + " на стіні";
+    if (!list.length) { w.style.columns = "auto"; var e = el("div", "empty"); e.appendChild(el("b", "", "Стіна поки чиста 💌")); e.appendChild(el("p", "", "Напишіть першу подяку, і вона з'явиться тут після перевірки.")); w.appendChild(e); return; }
+    w.style.columns = "";
+    var mine = liked();
+    list.forEach(function (x, i) {
+      var n = el("article", "note");
+      n.style.setProperty("--c", COLS[i % COLS.length]);
+      n.style.setProperty("--r", ((i * 37 % 7) - 3) * .6 + "deg");
+      n.style.setProperty("--d", Math.min(i, 12) * .05 + "s");
+      if (x.kat) n.appendChild(el("span", "to", "Для: " + x.kat));
+      n.appendChild(el("p", "", x.tekst));
+      var ft = el("div", "ft"), who = el("div");
+      who.appendChild(el("cite", "", x.vid ? "— " + x.vid : "— анонімно"));
+      who.appendChild(el("time", "", S.tomu(x.koly)));
+      ft.appendChild(who);
+      var h = el("button", "hrt" + (mine[x.id] ? " on" : "")); h.type = "button";
+      h.setAttribute("aria-label", "Підтримати сердечком");
+      h.innerHTML = S.ic("heart") + "<span>" + (x.serdechka || "") + "</span>";
+      h.addEventListener("click", function () {
+        h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop");
+        S.post({ a: "serdechko", id: x.id, prystrii: S.prystrii() }).then(function (j) {
+          if (!j || !j.ok) return;
+          var m = liked(); if (j.je) m[x.id] = 1; else delete m[x.id];
+          try { localStorage.setItem("prostir-serdechka", JSON.stringify(m)); } catch (e) {}
+          h.classList.toggle("on", j.je); h.querySelector("span").textContent = j.n || "";
+        });
+      });
+      ft.appendChild(h); n.appendChild(ft); w.appendChild(n);
+    });
+  }
+  function load() { S.get("dopysy", "&typ=podyaka").then(function (j) { if (j && j.ok) render(j.dopysy); else if (!S.apiOk) render([]); }); }
+  load(); setInterval(function () { if (!document.hidden) load(); }, 45000);
+  document.getElementById("write").addEventListener("click", function () {
+    S.modal("Ваша подяка", function (c, close) {
+      c.appendChild(el("p", "", "Подяка з'явиться на стіні після перевірки адміном."));
+      var f = el("form"); f.noValidate = true;
+      var tomu = S.field(f, "Кому дякуєте", "kat", "text", { max: 30, ph: "Наприклад: пані Олені, команді простору" });
+      var t = S.field(f, "Ваша подяка", "tekst", "textarea", { max: 600, ph: "Дякую за…" });
+      var u = window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya();
+      var vid = S.field(f, "Підпис (необов'язково)", "imia", "text", { max: 60, ph: "Ім'я або залиште порожнім" });
+      if (u) vid.value = u.imia;
+      var hp = S.honey(f);
+      var b = el("button", "btn sun", "Надіслати подяку"); b.type = "submit"; f.appendChild(b);
+      var st = el("p", "status"); f.appendChild(st);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (t.value.trim().length < 5) { st.textContent = "Напишіть хоча б кілька слів"; t.focus(); return; }
+        b.disabled = true; st.textContent = "Надсилаємо…";
+        S.post({ a: "dopys", typ: "podyaka", tekst: t.value.trim(), imia: vid.value.trim(), kat: tomu.value.trim(), _honey: hp.value }).then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося надіслати"; return; }
+          f.innerHTML = ""; var ok = el("p", "sent", "Дякуємо! 💌 Подяка з'явиться на стіні, щойно адмін її перегляне."); f.appendChild(ok);
+          setTimeout(close, 2600);
+        });
+      });
+      c.appendChild(f);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

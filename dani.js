@@ -246,6 +246,11 @@ window.DANI = {
     },
   ],
 
+  // ---------- ПАРТНЕРИ ----------
+  // Показуються на сторінці partnery.html. Кожен партнер: { nazva: "Назва", logo: "img/partnery/logo.png", posylannia: "https://..." }
+  partnery: [
+  ],
+
   // ---------- КАПСУЛА ЧАСУ ----------
   // До дати zakryttia на сайті можна написати лист у капсулу (він приходить на пошту простору).
   // Після zakryttia капсула запечатана й іде відлік до vidkryttia. У день відкриття листи з'являються на сайті.
@@ -263,7 +268,7 @@ window.DANI = {
     // Адреса сервера капсули (Google Apps Script, закінчується на /exec). Як підключити: файл kapsula.gs.
     // Коли адреса вказана, листи спершу йдуть на перевірку адміну (kapsula-admin.html),
     // на сайті наживо видно схвалені листи, а lystiv і lysty нижче вже не потрібні.
-    adresa: "https://script.google.com/macros/s/AKfycbyLtuv6ityMGPEBX8Or5eiHD81cc1b7njMwpzoztvwI7Bei2cqWaHMuJqiXDls7L3YdCw/exec",
+    adresa: "https://script.google.com/macros/s/AKfycbyr8pfoylwE9dRLhtQ5oF0e884oo3Jypa4BzociLr21HPRCTdJfTKXgz2CFMQ3vAZAv/exec",
     zakryttia: "2026-12-31T23:59",
     vidkryttia: "",
     lystiv: 0,

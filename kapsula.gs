@@ -162,6 +162,8 @@ function doPost(e) {
   if (d.a === "dopysStatus") return json_(dopysStatus_(d.id, d.status));
   if (d.a === "bazhannia") return json_(zberehtyBazhannia_(d.bazhannia));
   if (d.a === "bazhanniaVydalyty") return json_(vydalytyRiadok_(ARK_BAZHANNIA, d.id));
+  if (d.a === "podiiAdmin") return json_(podiiAdmin_());
+  if (d.a === "bazhanniaAdmin") return json_(bazhanniaAdmin_());
   if (d.a === "akaunty") return json_(akauntyAdmin_());
   if (d.a === "zviazaty") return json_(zminytyAk_(d.acc, 7, String(d.komanda || "").slice(0, 60)));
   if (d.a === "osobyste") return json_(osobyste_(d.acc, d.id, d.znach));
@@ -581,6 +583,17 @@ function zberehtyPodiiu_(p) {
     C_().remove("podii");
     return { ok: true, id: id };
   } finally { lock.releaseLock(); }
+}
+function podiiAdmin_() {
+  var z = zapysy_();
+  return { ok: true, podii: podiiAll_().map(function (p) { delete p.row; p.pryidut = (z[p.id] || []).length; return p; }).sort(function (a, b) { return b.pochatok - a.pochatok; }) };
+}
+function bazhanniaAdmin_() {
+  var sh = ark_(ARK_DOPOMOHA, ["Коли", "Бажання", "Ім'я", "Контакт", "Повідомлення"]), dop = [];
+  if (sh.getLastRow() > 1) dop = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().map(function (r) {
+    return { koly: r[0] instanceof Date ? r[0].getTime() : 0, shcho: String(r[1]), imia: String(r[2]), kontakt: String(r[3]), povidomlennia: String(r[4]) };
+  }).reverse().slice(0, 50);
+  return { ok: true, bazhannia: bazhanniaAll_(), dopomoha: dop };
 }
 function vydalytyRiadok_(arkush, id) {
   var lock = LockService.getScriptLock();

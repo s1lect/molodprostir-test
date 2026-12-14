@@ -1034,6 +1034,19 @@
   .kaps-orbs.lots { gap: .45rem; }
   .kaps-orbs.lots .kaps-orb { width: 1.6rem; height: 1.6rem; }
   .kaps-orbs.lots .kaps-orb-in svg { display: none; }
+  .lch-box { margin-top: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -40px rgba(27, 37, 89, .55); }
+  .afisha-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
+  .afisha-k { margin: 0 0 .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; opacity: .85; }
+  .afisha-all { background: #fff; color: var(--ink); }
+  .bilshe .lead { max-width: 56ch; margin: 1.2rem 0 2.4rem; }
+  .bil { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .bil a { position: relative; display: grid; gap: .35rem; height: 100%; padding: 1.4rem 1.4rem 1.3rem; border-radius: 24px 24px 24px 6px; background: var(--c); color: var(--ink); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s; }
+  .bil a:hover { transform: translateY(-6px) rotate(-.8deg); box-shadow: 0 24px 40px -22px rgba(27, 37, 89, .6); }
+  .bil i { font-style: normal; font-size: 2rem; line-height: 1; }
+  .bil b { font-family: var(--display); font-size: 1.1rem; margin-top: .4rem; }
+  .bil span { font-size: .95rem; opacity: .8; }
+  @media (max-width: 900px) { .bil { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .bil { grid-template-columns: 1fr; } }
   html.calm { --night: #5A4842; }
   html.calm body[data-theme="night"] { --fg: #FBF4EA; }
   html.calm .kaps-sky { display: none; }
@@ -1063,11 +1076,8 @@
 <div class="top">
   <nav class="nav" aria-label="Розділи сайту">
     <a href="#pro">Про нас</a>
-    <a href="#licei">Де ми</a>
-    <a href="#initsiatyvy">Ідеї</a>
+    <a href="#afisha">Афіша</a>
     <a href="#komanda">Команда</a>
-    <a href="#pravyla">Правила</a>
-    <a href="#ankety">Анкети</a>
     <a href="#kapsula">Капсула</a>
     <a href="dosyagnennia.html">Досягнення</a>
     <a href="#kontakty">Контакти</a>
@@ -1150,6 +1160,20 @@
           <p>Заповніть реєстраційну анкету учасника і приходьте на події простору.</p>
         </li>
       </ul>
+      <div class="lch-box" data-r="up"><div data-lichylnyk data-razom></div></div>
+    </div>
+  </section>
+
+  <section class="block afisha-s" id="afisha" data-theme="cobalt">
+    <div class="wrap">
+      <div class="afisha-head">
+        <div>
+          <p class="afisha-k" data-r="up">🎟 Афіша</p>
+          <h2 data-r="wipe">Найближча подія</h2>
+        </div>
+        <a class="btn afisha-all" href="afisha.html" data-r="up">Уся афіша <span aria-hidden="true">→</span></a>
+      </div>
+      <div data-afisha="1" data-r="up" style="--d:.1s"></div>
     </div>
   </section>
 
@@ -1479,6 +1503,21 @@
     </div>
   </section>
 
+  <section class="block bilshe" id="bilshe" data-theme="paper">
+    <div class="wrap">
+      <h2 data-r="wipe">Ще на сайті</h2>
+      <p class="lead" data-r="up">Усе, що робить наш простір живим: подяки, оголошення для всієї Степанівки, список того, чим нам можна допомогти, і сторінка для партнерів.</p>
+      <ul class="bil">
+        <li data-r="deal" style="--c:var(--pink)"><a href="stina.html"><i aria-hidden="true">💌</i><b>Стіна подяк</b><span>Скажіть «дякую» тим, хто поруч</span></a></li>
+        <li data-r="deal" style="--c:var(--sun);--d:.08s"><a href="doshka.html"><i aria-hidden="true">📌</i><b>Дошка оголошень</b><span>Шукаю, пропоную, загубив: для всієї Степанівки</span></a></li>
+        <li data-r="deal" style="--c:var(--mint);--d:.16s"><a href="bazhannia.html"><i aria-hidden="true">🎁</i><b>Список бажань</b><span>Чим можна допомогти простору</span></a></li>
+        <li data-r="deal" style="--c:#DAF767;--d:.24s"><a href="partnery.html"><i aria-hidden="true">🤝</i><b>Партнерам</b><span>Як підтримати молодь громади</span></a></li>
+        <li data-r="deal" style="--c:#C9D2FF;--d:.32s"><a href="ekskursiia.html"><i aria-hidden="true">🧭</i><b>Віртуальна екскурсія</b><span>Скоро: прогулянка простором онлайн</span></a></li>
+        <li data-r="deal" style="--c:#FFC4B7;--d:.4s"><a href="dosyagnennia.html"><i aria-hidden="true">🏆</i><b>Досягнення й рейтинг</b><span>Бали, рівні та пасхалки сайту</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="block contacts" id="kontakty" data-theme="ink">
     <div class="wrap">
       <h2 data-r="wipe">Напишіть нам</h2>
@@ -1522,7 +1561,7 @@
   <button class="pf-x" id="pf-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>
 
-<script src="dani.js?v=20261214g"></script>
+<script src="dani.js?v=20261214t2"></script>
 <script>
 (function () {
   var D = window.DANI || {};
@@ -2997,7 +3036,10 @@
 </script>
 <script src="dosyagnennia.js?v=20261214g"></script>
 <script src="dosyagnennia-znaky.js?v=20261214g"></script>
-<script src="pashalky.js?v=20261214g"></script>
-<script src="akaunt.js?v=20261214g"></script>
+<script src="pashalky.js?v=20261214t2"></script>
+<script src="akaunt.js?v=20261214t2"></script>
+<script src="menu.js?v=20261214t2"></script>
+<script src="lichylnyk.js?v=20261214t2"></script>
+<script src="afisha.js?v=20261214t2"></script>
 </body>
 </html>

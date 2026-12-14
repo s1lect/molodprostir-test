@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script src="test-seredovyshche.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Список бажань простору · Молодіжний простір «Повір у себе»</title>
+<meta name="description" content="Чим можна допомогти молодіжному простору «Повір у себе»: список потрібних речей і як долучитися.">
+<meta property="og:title" content="Список бажань простору · Молодіжний простір «Повір у себе»">
+<meta property="og:description" content="Чим можна допомогти молодіжному простору «Повір у себе»: список потрібних речей і як долучитися.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://molodprostir.com.ua/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFAEC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='26' fill='%23213BDA'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23FF8870' transform='rotate(90 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(180 50 50)'/%3E%3Cpath d='M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z' fill='%23DAF767' transform='rotate(270 50 50)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storinka.css?v=20261214t2">
+<style>
+  body { --bg: #FFFAEC; }
+
+  body { background: radial-gradient(50rem 30rem at 100% 0%, rgba(255, 201, 60, .5), transparent 70%), radial-gradient(40rem 26rem at 0% 50%, rgba(218, 247, 103, .35), transparent 70%), #FFFAEC; }
+  .shapka { background: rgba(255, 250, 236, .86); }
+  .hero h1 em { color: #E08A00; }
+  .bz-sum { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: 1.8rem; }
+  .bz-ring { position: relative; width: 6.5rem; height: 6.5rem; border-radius: 50%; background: conic-gradient(var(--sun) calc(var(--p, 0) * 1turn), rgba(27, 37, 89, .1) 0); display: grid; place-items: center; }
+  .bz-ring::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: #FFFAEC; }
+  .bz-ring b { position: relative; font-family: var(--display); font-size: 1.3rem; }
+  .bz-sum p { margin: 0; max-width: 40ch; }
+  .bz { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  .gift { position: relative; display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.5rem; border-radius: 26px; background: #fff; box-shadow: 0 26px 50px -36px rgba(27, 37, 89, .55); animation: rv .7s var(--ease) both; animation-delay: var(--d, 0s); overflow: hidden; }
+  .gift::after { content: ""; position: absolute; right: -2.5rem; top: -2.5rem; width: 7rem; height: 7rem; border-radius: 50%; background: var(--c); opacity: .35; }
+  .gift .em { position: relative; z-index: 1; font-size: 2.6rem; line-height: 1; }
+  .gift h3 { font-size: 1.12rem; margin-top: .4rem; }
+  .gift p { margin: 0; font-size: .95rem; opacity: .8; flex: 1; }
+  .gift .bar { height: 10px; border-radius: 999px; background: rgba(27, 37, 89, .08); overflow: hidden; margin-top: .6rem; }
+  .gift .bar i { display: block; height: 100%; width: calc(var(--p) * 100%); border-radius: inherit; background: linear-gradient(90deg, var(--c), #E08A00); }
+  .gift .ln { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 600; }
+  .gift .btn { margin-top: .6rem; }
+  .gift.done { background: #F4FFE9; }
+  .gift.done .ok { display: inline-flex; align-items: center; gap: .4rem; margin-top: .6rem; font-weight: 700; color: #3A8A10; }
+  .other { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.6rem; border-radius: 26px; background: var(--ink); color: #fff; }
+  .other b { font-family: var(--display); font-size: 1.2rem; display: block; margin-bottom: .3rem; }
+  .other p { margin: 0; opacity: .8; max-width: 52ch; }
+  .sent { padding: 1rem 1.2rem; border-radius: 16px; background: #E8FFF4; font-weight: 500; }
+  @media (max-width: 900px) { .bz { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .bz { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір · Степанівка</small></span></a>
+    <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
+  </div>
+</header>
+<main>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker rv"><i style="--k:var(--sun)"></i>Список бажань</p>
+  <h1 class="rv" style="--d:.05s">Чим можна <em>допомогти</em></h1>
+  <p class="lead rv" style="--d:.1s">Простір росте завдяки громаді. Тут те, чого нам зараз бракує. Маєте зайвий пуфик, колонку чи можете допомогти руками? Натисніть «Я можу допомогти», і команда зв'яжеться з вами.</p>
+  <div class="bz-sum rv" style="--d:.15s"><div class="bz-ring" id="ring"><b id="pct">—</b></div><p id="sum"></p></div>
+</div></section>
+<section><div class="wrap">
+  <ul class="bz" id="list"><li class="loading">Завантажуємо список…</li></ul>
+  <div class="other rv"><div><b>Хочете допомогти по-іншому?</b><p>Провести майстер-клас, підвезти, відремонтувати, стати партнером. Напишіть нам, і ми щось придумаємо разом.</p></div><button class="btn sun" type="button" id="other">Запропонувати допомогу</button></div>
+</div></section>
+
+</main>
+<footer class="pidval">
+  <div class="wrap">
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Степанівський ліцей · Степанівка, Сумщина</small></span>
+    <a href="index.html">← На головну</a>
+  </div>
+</footer>
+<script src="dani.js?v=20261214t2"></script>
+<script src="dosyagnennia.js?v=20261214t2"></script>
+<script src="dosyagnennia-znaky.js?v=20261214t2"></script>
+<script src="pashalky.js?v=20261214t2"></script>
+<script src="akaunt.js?v=20261214t2"></script>
+<script src="menu.js?v=20261214t2"></script>
+<script src="spilne.js?v=20261214t2"></script>
+<script>
+(function () {
+
+  var el = S.el, pl = S.pl;
+  var COLS = ["#FFC93C", "#8FE0C6", "#FF8FB0", "#DAF767", "#FFB08F", "#B6C2FF"];
+  function help(item) {
+    S.modal(item ? "Допомогти: " + item.nazva : "Запропонувати допомогу", function (c, close) {
+      c.appendChild(el("p", "", "Залиште контакт, і команда простору зв'яжеться з вами. Ваші дані бачить лише команда."));
+      var f = el("form"); f.noValidate = true;
+      var u = window.AKAUNT && window.AKAUNT.ya && window.AKAUNT.ya();
+      var im = S.field(f, "Ваше ім'я", "imia", "text", { max: 80 }); if (u) im.value = u.imia;
+      var kt = S.field(f, "Як з вами зв'язатися", "kontakt", "text", { max: 120, ph: "Телефон, Telegram, Instagram чи пошта" });
+      var ms = S.field(f, "Повідомлення (необов'язково)", "povidomlennia", "textarea", { max: 1000, ph: item ? "Наприклад: можу передати 2 штуки в суботу" : "Чим хочете допомогти?" });
+      var hp = S.honey(f);
+      var b = el("button", "btn sun", "Надіслати"); b.type = "submit"; f.appendChild(b);
+      var st = el("p", "status"); f.appendChild(st);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!im.value.trim() || !kt.value.trim()) { st.textContent = "Вкажіть ім'я і контакт"; return; }
+        b.disabled = true; st.textContent = "Надсилаємо…";
+        S.post({ a: "dopomoha", id: item ? item.id : "", imia: im.value.trim(), kontakt: kt.value.trim(), povidomlennia: ms.value.trim(), _honey: hp.value }).then(function (j) {
+          b.disabled = false;
+          if (!j || !j.ok) { st.textContent = (j && j.message) || "Не вдалося надіслати"; return; }
+          f.innerHTML = ""; f.appendChild(el("p", "sent", "Дякуємо від усього простору! 💛 Ми скоро з вами зв'яжемося."));
+          setTimeout(close, 2800);
+        });
+      });
+      c.appendChild(f);
+    });
+  }
+  document.getElementById("other").addEventListener("click", function () { help(null); });
+  function render(list) {
+    var ul = document.getElementById("list"); ul.innerHTML = "";
+    var treba = 0, ye = 0;
+    list.forEach(function (x) { treba += x.treba; ye += Math.min(x.ye, x.treba); });
+    var p = treba ? ye / treba : 0;
+    document.getElementById("ring").style.setProperty("--p", p.toFixed(3));
+    document.getElementById("pct").textContent = Math.round(p * 100) + "%";
+    document.getElementById("sum").textContent = list.length ? "Уже зібрали " + ye + " з " + treba + " " + pl(treba, "речі", "речей", "речей") + " зі списку. Кожна дрібниця робить простір затишнішим!" : "Команда простору скоро складе список того, що нам потрібно.";
+    if (!list.length) { ul.appendChild(el("li", "empty", "Список ще порожній, але допомога завжди доречна. Напишіть нам нижче!")); return; }
+    list.forEach(function (x, i) {
+      var done = x.ye >= x.treba;
+      var li = el("li"), c = el("article", "gift" + (done ? " done" : ""));
+      c.style.setProperty("--c", COLS[i % COLS.length]); c.style.setProperty("--d", Math.min(i, 9) * .06 + "s");
+      c.style.setProperty("--p", Math.min(1, x.ye / x.treba).toFixed(3));
+      c.appendChild(el("span", "em", x.znak || "🎁"));
+      c.appendChild(el("h3", "", x.nazva));
+      c.appendChild(el("p", "", x.opys || ""));
+      var bar = el("div", "bar"); bar.appendChild(el("i")); c.appendChild(bar);
+      var ln = el("div", "ln"); ln.appendChild(el("span", "", "Є " + Math.min(x.ye, x.treba) + " з " + x.treba)); ln.appendChild(el("span", "", Math.round(Math.min(1, x.ye / x.treba) * 100) + "%")); c.appendChild(ln);
+      if (done) c.appendChild(el("span", "ok", "✓ Уже є! Дякуємо 💛"));
+      else { var b = el("button", "btn", "Я можу допомогти"); b.type = "button"; b.addEventListener("click", function () { help(x); }); c.appendChild(b); }
+      li.appendChild(c); ul.appendChild(li);
+    });
+  }
+  S.get("bazhannia").then(function (j) { render(j && j.ok ? j.bazhannia : []); });
+
+})();
+</script>
+</body>
+</html>
