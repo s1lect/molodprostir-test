@@ -110,6 +110,7 @@
     var mine = get("prostir-kvytky");
     var past = (p.kinets || p.pochatok + 3 * 36e5) < Date.now();
     var t = el("article", "tk" + (past ? " past" : "") + (mine[p.id] && !past ? " torn" : ""));
+    if (!t.dataset.ruh) { t.setAttribute("data-ruh", "tilt"); t.style.setProperty("--r0", (p.id.charCodeAt(0) % 2 ? 4 : -4) + "deg"); }
     t.id = "podiia-" + p.id;
     t.style.setProperty("--c", COL[p.kolir] || COL.sun);
     var m = el("div", "tk-main");

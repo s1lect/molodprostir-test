@@ -134,7 +134,7 @@
     s.appendChild(orbit);
     var t = el("div", "kt-st");
     if (refTyp && T[refTyp]) t.appendChild(el("p", "kt-ref", "Твій друг — «" + T[refTyp].nazva + "» " + T[refTyp].emoji + ". А ти?"));
-    t.insertAdjacentHTML("beforeend", '<span class="kicker"><i></i>10 питань · 2 хвилини</span><h1>Хто ти <em>в просторі?</em></h1>');
+    t.insertAdjacentHTML("beforeend", '<span class="kicker"><i></i>10 питань · 2 хвилини</span><h1 data-split>Хто ти <em>в просторі?</em></h1>');
     t.appendChild(el("p", "lead", "12 характерів простору: від Іскри й Капітана до Мрійника й Техномага. Відповідай чесно: правильних відповідей немає. В кінці отримаєш картку для сторіз з QR-кодом, щоб друзі теж дізналися, хто вони."));
     var go = el("button", "btn sun big", "Почати тест"); go.type = "button"; go.addEventListener("click", function () { quiz(); });
     var bx = el("div", "kt-btns"); bx.appendChild(go);
@@ -249,15 +249,15 @@
     hero.appendChild(tx);
     s.appendChild(hero);
     var grid = el("div", "kt-grid");
-    var c1 = el("div", "kt-box"); c1.appendChild(el("h3", "", "Хто ти")); c1.appendChild(el("p", "", t.opys)); grid.appendChild(c1);
-    var c2 = el("div", "kt-box"); c2.appendChild(el("h3", "", "Твої суперсили"));
+    var c1 = el("div", "kt-box"); c1.setAttribute("data-ruh", "up"); c1.setAttribute("data-tilt", ""); c1.appendChild(el("h3", "", "Хто ти")); c1.appendChild(el("p", "", t.opys)); grid.appendChild(c1);
+    var c2 = el("div", "kt-box"); c2.setAttribute("data-ruh", "up"); c2.setAttribute("data-tilt", ""); c2.appendChild(el("h3", "", "Твої суперсили"));
     var ul = el("ul", "kt-sy"); t.syly.forEach(function (x) { ul.appendChild(el("li", "", x)); }); c2.appendChild(ul); grid.appendChild(c2);
-    var c3 = el("div", "kt-box"); c3.appendChild(el("h3", "", "Тобі сподобається")); c3.appendChild(el("p", "", t.tut));
+    var c3 = el("div", "kt-box"); c3.setAttribute("data-ruh", "up"); c3.setAttribute("data-tilt", ""); c3.appendChild(el("h3", "", "Тобі сподобається")); c3.appendChild(el("p", "", t.tut));
     var pa = T[t.para]; var pp = el("p", "kt-para"); pp.appendChild(el("span", "", pa.emoji)); pp.appendChild(document.createTextNode("Ідеальна пара: " + pa.nazva)); c3.appendChild(pp); grid.appendChild(c3);
     s.appendChild(grid);
 
     // Поділитися
-    var sh = el("div", "kt-share");
+    var sh = el("div", "kt-share"); sh.setAttribute("data-ruh", "zoom");
     var prev = el("div", "kt-prev"); var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; prev.appendChild(cv); sh.appendChild(prev);
     var side = el("div", "kt-side");
     side.appendChild(el("h2", "", "Поділись у сторіз"));
@@ -274,7 +274,7 @@
 
     var others = el("div", "kt-all"); others.appendChild(el("h3", "", "Усі типи простору"));
     var ol = el("div", "kt-all-g");
-    ORDER.forEach(function (k) { var x = el("div", "kt-mini" + (k === typ ? " me" : "")); x.style.setProperty("--c", T[k].c); x.appendChild(el("span", "", T[k].emoji)); x.appendChild(el("b", "", T[k].nazva)); var n = el("small"); n.dataset.k = k; x.appendChild(n); ol.appendChild(x); });
+    ORDER.forEach(function (k) { var x = el("div", "kt-mini" + (k === typ ? " me" : "")); x.setAttribute("data-ruh", "zoom"); x.style.setProperty("--c", T[k].c); var sp = el("span", ""); var mi = new Image(); mi.alt = ""; mi.loading = "lazy"; mi.onerror = function () { sp.textContent = T[k].emoji; }; mi.src = "img/khto-ty/" + k + ".jpg"; sp.appendChild(mi); x.appendChild(sp); x.appendChild(el("b", "", T[k].nazva)); var n = el("small"); n.dataset.k = k; x.appendChild(n); ol.appendChild(x); });
     others.appendChild(ol); s.appendChild(others);
     app.appendChild(s);
 

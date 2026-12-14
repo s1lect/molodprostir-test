@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t8">
+<link rel="stylesheet" href="storinka.css?v=20261215t9">
 <style>
   body { --bg: #F4F6FF; }
 
@@ -117,7 +117,9 @@
   .kt-all h3 { margin-bottom: 1rem; }
   .kt-all-g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; }
   .kt-mini { display: grid; justify-items: center; gap: .3rem; padding: 1rem .5rem; border-radius: 20px; background: #fff; text-align: center; border: 3px solid transparent; }
-  .kt-mini span { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--c); font-size: 1.6rem; }
+  .kt-mini span { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--c); font-size: 1.6rem; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 10px 20px -10px var(--c); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .kt-mini span img { width: 100%; height: 100%; object-fit: cover; }
+  .kt-mini:hover span { transform: scale(1.12) rotate(-6deg); }
   .kt-mini b { font-size: .85rem; line-height: 1.2; }
   .kt-mini small { font-size: .8rem; opacity: .6; min-height: 1.2em; }
   .kt-mini.me { border-color: var(--ink); }
@@ -127,7 +129,7 @@
 </style>
 </head>
 <body>
-
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#FFE27A;--t:22s"></i><i style="--c:#FFC6D6;--t:29s"></i><i style="--c:#C9D2FF;--t:36s"></i></div>
 <header class="shapka">
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
@@ -143,16 +145,16 @@
     <a href="index.html">← На головну</a>
   </div>
 </footer>
-<script src="dani.js?v=20261215t8"></script>
-<script src="dosyagnennia.js?v=20261215t8"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t8"></script>
-<script src="pashalky.js?v=20261215t8"></script>
-<script src="akaunt.js?v=20261215t8"></script>
-<script src="menu.js?v=20261215t8"></script>
-<script src="ruh.js?v=20261215t8"></script>
-<script src="spilne.js?v=20261215t8"></script>
-<script src="qrcode.js?v=20261215t8"></script>
-<script src="khto-ty.js?v=20261215t8"></script>
+<script src="dani.js?v=20261215t9"></script>
+<script src="dosyagnennia.js?v=20261215t9"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t9"></script>
+<script src="pashalky.js?v=20261215t9"></script>
+<script src="akaunt.js?v=20261215t9"></script>
+<script src="menu.js?v=20261215t9"></script>
+<script src="ruh.js?v=20261215t9"></script>
+<script src="spilne.js?v=20261215t9"></script>
+<script src="qrcode.js?v=20261215t9"></script>
+<script src="khto-ty.js?v=20261215t9"></script>
 <script>
 (function () {
 

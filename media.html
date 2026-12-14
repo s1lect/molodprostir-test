@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t8">
+<link rel="stylesheet" href="storinka.css?v=20261215t9">
 <style>
   body { --bg: #FFFCF3; }
 
@@ -80,7 +80,7 @@
 </style>
 </head>
 <body>
-
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#FFC6D6;--t:22s"></i><i style="--c:#FFE27A;--t:29s"></i><i style="--c:#C9D2FF;--t:36s"></i></div>
 <header class="shapka">
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
@@ -96,15 +96,15 @@
     <a href="index.html">← На головну</a>
   </div>
 </footer>
-<script src="dani.js?v=20261215t8"></script>
-<script src="dosyagnennia.js?v=20261215t8"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t8"></script>
-<script src="pashalky.js?v=20261215t8"></script>
-<script src="akaunt.js?v=20261215t8"></script>
-<script src="menu.js?v=20261215t8"></script>
-<script src="ruh.js?v=20261215t8"></script>
-<script src="spilne.js?v=20261215t8"></script>
-<script src="tekst.js?v=20261215t8"></script>
+<script src="dani.js?v=20261215t9"></script>
+<script src="dosyagnennia.js?v=20261215t9"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t9"></script>
+<script src="pashalky.js?v=20261215t9"></script>
+<script src="akaunt.js?v=20261215t9"></script>
+<script src="menu.js?v=20261215t9"></script>
+<script src="ruh.js?v=20261215t9"></script>
+<script src="spilne.js?v=20261215t9"></script>
+<script src="tekst.js?v=20261215t9"></script>
 <script>
 (function () {
 
@@ -122,7 +122,7 @@
   function list() {
     document.title = "Медіакуток · Молодіжний простір «Повір у себе»";
     box.innerHTML = "";
-    var h = el("div", "m-hero rv"); h.innerHTML = '<div><span class="kicker"><i style="--k:var(--pink)"></i>Медіакуток</span><h1>Історії <em>простору</em></h1></div>';
+    var h = el("div", "m-hero rv"); h.innerHTML = '<div><span class="kicker"><i style="--k:var(--pink)"></i>Медіакуток</span><h1 data-split>Історії <em>простору</em></h1></div>';
     h.appendChild(el("p", "", "Статті, інтерв'ю й репортажі, які пише молодь Степанівки: про події, людей і ідеї нашого простору."));
     box.appendChild(h);
     if (!all.length) { var e = el("div", "m-empty"); e.appendChild(el("b", "", "Перші статті вже пишуться ✍️")); e.appendChild(document.createTextNode("Скоро тут з'являться історії простору. Хочете писати для Медіакутка? Напишіть команді!")); box.appendChild(e); return; }
@@ -134,7 +134,7 @@
     }
     var L = all.filter(function (a) { return !rub || a.rubryka === rub; });
     var f = L[0];
-    var top = el("a", "top rv"); top.href = "?s=" + f.id; top.appendChild(cover(f));
+    var top = el("a", "top"); top.setAttribute("data-ruh", "zoom"); top.setAttribute("data-tilt", ""); top.href = "?s=" + f.id; top.appendChild(cover(f));
     var tx = el("div", "tx"); if (f.rubryka) tx.appendChild(el("span", "tag", f.rubryka)); tx.appendChild(el("h2", "", f.nazva)); if (f.anons) tx.appendChild(el("p", "", f.anons)); tx.appendChild(meta(f));
     top.appendChild(tx); box.appendChild(top);
     var g = el("div", "grid");
@@ -142,7 +142,7 @@
     box.appendChild(g);
   }
   function card(a) {
-    var c = el("a", "card-a rv"); c.href = "?s=" + a.id; c.appendChild(cover(a));
+    var c = el("a", "card-a"); c.setAttribute("data-ruh", "tilt"); c.setAttribute("data-tilt", ""); c.href = "?s=" + a.id; c.appendChild(cover(a));
     var tx = el("div", "tx"); if (a.rubryka) tx.appendChild(el("span", "tag", a.rubryka)); tx.appendChild(el("h3", "", a.nazva)); if (a.anons) tx.appendChild(el("p", "", a.anons)); tx.appendChild(meta(a));
     c.appendChild(tx); return c;
   }
@@ -154,7 +154,7 @@
     var ar = el("article", "art");
     var bk = el("a", "back", "← Усі статті"); bk.href = location.pathname; ar.appendChild(bk);
     if (a.rubryka) ar.appendChild(el("span", "tag", a.rubryka));
-    ar.appendChild(el("h1", "", a.nazva));
+    var h1 = el("h1", "", a.nazva); h1.setAttribute("data-split", ""); ar.appendChild(h1);
     if (a.anons) ar.appendChild(el("p", "lead", a.anons));
     ar.appendChild(meta(a));
     ar.appendChild(cover(a));

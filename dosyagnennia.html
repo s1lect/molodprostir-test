@@ -279,6 +279,13 @@
     .chip { white-space: nowrap; flex: none; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes vt-out { to { opacity: 0; transform: scale(.98); filter: blur(6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 </style>
 </head>
 <body>
@@ -367,13 +374,13 @@
   </footer>
 </div>
 
-<script src="dani.js?v=20261215t8"></script>
-<script src="dosyagnennia.js?v=20261215t8"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t8"></script>
-<script src="pashalky.js?v=20261215t8"></script>
-<script src="akaunt.js?v=20261215t8"></script>
-<script src="menu.js?v=20261215t8"></script>
-<script src="lichylnyk.js?v=20261215t8"></script>
+<script src="dani.js?v=20261215t9"></script>
+<script src="dosyagnennia.js?v=20261215t9"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t9"></script>
+<script src="pashalky.js?v=20261215t9"></script>
+<script src="akaunt.js?v=20261215t9"></script>
+<script src="menu.js?v=20261215t9"></script>
+<script src="lichylnyk.js?v=20261215t9"></script>
 <script>
 (function () {
   var D = window.DANI || {}, A = window.DOSYAGNENNIA, Z = window.ZNAKY || {};

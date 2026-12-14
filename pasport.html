@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261215t8">
+<link rel="stylesheet" href="storinka.css?v=20261215t9">
 <style>
   body { --bg: #0D1446; }
 
@@ -91,7 +91,7 @@
 </style>
 </head>
 <body>
-
+<div class="ruh-bg" aria-hidden="true"><i style="--c:#2B3FD6;--t:22s"></i><i style="--c:#7A4BD6;--t:29s"></i><i style="--c:#FF5C8A;--t:36s"></i></div>
 <header class="shapka">
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
@@ -107,14 +107,14 @@
     <a href="index.html">← На головну</a>
   </div>
 </footer>
-<script src="dani.js?v=20261215t8"></script>
-<script src="dosyagnennia.js?v=20261215t8"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t8"></script>
-<script src="pashalky.js?v=20261215t8"></script>
-<script src="akaunt.js?v=20261215t8"></script>
-<script src="menu.js?v=20261215t8"></script>
-<script src="ruh.js?v=20261215t8"></script>
-<script src="spilne.js?v=20261215t8"></script>
+<script src="dani.js?v=20261215t9"></script>
+<script src="dosyagnennia.js?v=20261215t9"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t9"></script>
+<script src="pashalky.js?v=20261215t9"></script>
+<script src="akaunt.js?v=20261215t9"></script>
+<script src="menu.js?v=20261215t9"></script>
+<script src="ruh.js?v=20261215t9"></script>
+<script src="spilne.js?v=20261215t9"></script>
 <script>
 (function () {
 
@@ -127,7 +127,7 @@
   var LOGO = document.querySelector(".brand svg").outerHTML;
   var q = new URLSearchParams(location.search).get("u");
   function dt(t) { return t ? new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }) : "—"; }
-  function head(title, sub) { var h = el("div", "ps-head"); h.innerHTML = "<h1>" + title + "</h1>"; if (sub) h.appendChild(el("p", "", sub)); return h; }
+  function head(title, sub) { var h = el("div", "ps-head"); h.innerHTML = "<h1 data-split>" + title + "</h1>"; if (sub) h.appendChild(el("p", "", sub)); return h; }
   function empty() {
     box.innerHTML = "";
     var e = el("div", "ps-empty");
