@@ -143,7 +143,7 @@
       var w = el("div", "kt-wait"); w.innerHTML = FIG_SVG; w.appendChild(el("p", "", "Сканую твою енергію…")); stage.appendChild(w);
       set("prostir-khto", best);
       var p = S.post({ a: "test", typ: best, prystrii: S.prystrii() }).then(function (j) { if (j && j.ok) stat = j; });
-      Promise.all([p, new Promise(function (r) { setTimeout(r, 1400); })]).then(function () { result(best, true); });
+      Promise.all([Promise.race([p, new Promise(function (r) { setTimeout(r, 4000); })]), new Promise(function (r) { setTimeout(r, 1400); })]).then(function () { result(best, true); });
     }
     show(0);
   }
