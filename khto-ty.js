@@ -116,7 +116,7 @@
     var box = el("div", "kt-fan" + (fast ? " fast" : ""));
     var hero = new Image(); hero.alt = ""; hero.className = "kt-heroimg";
     hero.onload = function () { box.innerHTML = ""; box.classList.add("has-hero"); box.appendChild(hero); };
-    if (!fast) hero.src = "img/khto-ty/hero.png";
+    if (!fast) hero.src = "img/khto-ty/hero.webp";
     var pool = ORDER.map(function (k) { return (KARTY[k] || [])[0]; }).filter(Boolean), at = 0;
     var cards = [0, 1, 2].map(function (i) { var c = el("div", "kt-card3 c" + i); var im = new Image(); im.alt = ""; im.src = pool[(at + i) % pool.length]; c.appendChild(im); box.appendChild(c); return c; });
     var tm = setInterval(function () {
