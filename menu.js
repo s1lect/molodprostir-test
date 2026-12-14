@@ -20,7 +20,7 @@
       ["Стіна подяк", "stina.html", "heart-handshake"], ["Дошка оголошень Степанівки", "doshka.html", "megaphone"],
       ["Список бажань простору", "bazhannia.html", "gift"], ["Партнерам", "partnery.html", "handshake"]] },
     { t: "Відкривай", c: "#DAF767", items: [
-      ["3D-мапа Степанівки", "mapa.html", "map"], ["Медіакуток", "media.html", "newspaper"],
+      ["Медіакуток", "media.html", "newspaper"],
       ["Віртуальна екскурсія", "ekskursiia.html", "rotate-3d", 1]] }
   ];
   var css = document.createElement("style");

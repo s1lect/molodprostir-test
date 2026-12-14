@@ -89,8 +89,12 @@
     app.innerHTML = "";
     var s = el("section", "kt-start rv");
     var orbit = el("div", "kt-orbit");
-    ORDER.forEach(function (k, i) { var b = el("span", "kt-o", T[k].emoji); b.style.setProperty("--c", T[k].c); b.style.setProperty("--i", i); orbit.appendChild(b); });
-    var fig = el("div", "kt-who"); fig.innerHTML = FIG_SVG; orbit.appendChild(fig);
+    ORDER.forEach(function (k, i) {
+      var b = el("span", "kt-o"); b.style.setProperty("--c", T[k].c); b.style.setProperty("--i", i); b.title = T[k].nazva;
+      var im = new Image(); im.alt = ""; im.onerror = function () { b.textContent = T[k].emoji; }; im.src = "img/khto-ty/" + k + ".jpg"; b.appendChild(im);
+      orbit.appendChild(b);
+    });
+    orbit.appendChild(fan());
     s.appendChild(orbit);
     var t = el("div", "kt-st");
     if (refTyp && T[refTyp]) t.appendChild(el("p", "kt-ref", "Твій друг — «" + T[refTyp].nazva + "» " + T[refTyp].emoji + ". А ти?"));
@@ -105,6 +109,31 @@
     loadStat().then(function (j) { if (j && j.vsogo) st.textContent = "Тест уже пройшли " + j.vsogo + " " + S.pl(j.vsogo, "людина", "людини", "людей"); });
     s.appendChild(t);
     app.appendChild(s);
+  }
+
+  // Віяло з карток персонажів (або спільна ілюстрація img/khto-ty/hero.png, якщо її додали)
+  function fan(fast) {
+    var box = el("div", "kt-fan" + (fast ? " fast" : ""));
+    var hero = new Image(); hero.alt = ""; hero.className = "kt-heroimg";
+    hero.onload = function () { box.innerHTML = ""; box.classList.add("has-hero"); box.appendChild(hero); };
+    if (!fast) hero.src = "img/khto-ty/hero.png";
+    var pool = ORDER.map(function (k) { return (KARTY[k] || [])[0]; }).filter(Boolean), at = 0;
+    var cards = [0, 1, 2].map(function (i) { var c = el("div", "kt-card3 c" + i); var im = new Image(); im.alt = ""; im.src = pool[(at + i) % pool.length]; c.appendChild(im); box.appendChild(c); return c; });
+    var tm = setInterval(function () {
+      if (!box.isConnected) return clearInterval(tm);
+      if (box.classList.contains("has-hero")) return;
+      at = (at + 1) % pool.length;
+      var top = cards[2];
+      top.classList.add("out");
+      setTimeout(function () {
+        top.classList.remove("out");
+        cards = [top, cards[0], cards[1]];
+        top.querySelector("img").src = pool[(at + 2) % pool.length];
+        cards.forEach(function (c, i) { c.className = "kt-card3 c" + i; });
+        box.insertBefore(top, box.firstChild);
+      }, 420);
+    }, fast ? 700 : 2400);
+    return box;
   }
 
   /* ---------- Питання ---------- */
@@ -155,7 +184,7 @@
     function finish() {
       var best = ORDER.slice().sort(function (a, b) { return score[b] - score[a] || last.lastIndexOf(b) - last.lastIndexOf(a); })[0];
       stage.innerHTML = "";
-      var w = el("div", "kt-wait"); w.innerHTML = FIG_SVG; w.appendChild(el("p", "", "Сканую твою енергію…")); stage.appendChild(w);
+      var w = el("div", "kt-wait"); var fw = fan(true); w.appendChild(fw); w.appendChild(el("p", "", "Сканую твою енергію…")); stage.appendChild(w);
       set("prostir-khto", best);
       var p = S.post({ a: "test", typ: best, prystrii: S.prystrii() }).then(function (j) { if (j && j.ok) stat = j; });
       Promise.all([Promise.race([p, new Promise(function (r) { setTimeout(r, 4000); })]), new Promise(function (r) { setTimeout(r, 1400); })]).then(function () { result(best, true); });
@@ -305,7 +334,7 @@
       // шапка
       x.fillStyle = "#1B2559"; rr(x, 72, 200, 92, 92, 22); x.fill(); logo(x, 84, 212, 68);
       x.fillStyle = ink; x.font = "700 34px Unbounded"; x.textBaseline = "alphabetic"; x.fillText("Повір у себе", 190, 238);
-      x.font = "500 28px 'Golos Text'"; x.globalAlpha = .8; x.fillText("молодіжний простір · Степанівка", 190, 278); x.globalAlpha = 1;
+      x.font = "500 28px 'Golos Text'"; x.globalAlpha = .8; x.fillText("молодіжний простір", 190, 278); x.globalAlpha = 1;
       // герой: емодзі або ілюстрація
       var cx = 820, cy = 520, R = 165;
       x.fillStyle = "rgba(255,255,255,.35)"; x.beginPath(); x.arc(cx, cy, R + 26, 0, Math.PI * 2); x.fill();

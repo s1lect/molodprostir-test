@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261214t5">
+<link rel="stylesheet" href="storinka.css?v=20261214t6">
 <style>
   body { --bg: #F4F6FF; }
 
@@ -39,9 +39,21 @@
     --a: calc(var(--i) * 60deg); transform: rotate(var(--a)) translate(min(13rem, 38vw)) rotate(calc(-1 * var(--a))); animation: ktfl 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.55s); }
   @keyframes ktfl { 50% { margin-top: -2.8rem; } }
   @keyframes ktspin { to { transform: rotate(360deg); } }
-  .kt-who { position: absolute; inset: 24%; display: grid; place-items: center; }
-  .kt-who svg { width: 100%; height: 100%; filter: drop-shadow(0 24px 30px rgba(13, 20, 70, .35)); }
-  .kt-who svg circle[fill="#DAF767"] { animation: ktblink 4s infinite; transform-origin: center; transform-box: fill-box; }
+  .kt-o { overflow: hidden; border: 4px solid #fff; }
+  .kt-o img { width: 100%; height: 100%; object-fit: cover; }
+  .kt-fan { position: absolute; inset: 21% 30%; display: grid; place-items: center; }
+  .kt-fan.has-hero { inset: 14%; }
+  .kt-heroimg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(13, 20, 70, .35)); animation: ktfl 4s ease-in-out infinite; }
+  .kt-card3 { position: absolute; width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 40px -18px rgba(13, 20, 70, .55), 0 0 0 3px #fff;
+    transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .4s; }
+  .kt-card3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .kt-card3::after { content: "?"; position: absolute; left: 31.3%; top: 66.7%; width: 37%; height: 20.9%; display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 4vw, 2.6rem); color: var(--pink); }
+  .kt-fan.fast .kt-card3::after { font-size: 1.2rem; }
+  .kt-card3.c0 { transform: rotate(-16deg) translate(-34%, 6%) scale(.86); opacity: .85; }
+  .kt-card3.c1 { transform: rotate(14deg) translate(34%, 6%) scale(.86); opacity: .92; }
+  .kt-card3.c2 { transform: rotate(-2deg) translateY(-4%); z-index: 2; }
+  .kt-card3.out { transform: rotate(28deg) translate(140%, -30%) scale(.9); opacity: 0; }
+  .kt-fan.fast { position: relative; inset: auto; width: 7.5rem; height: 13.4rem; }
   @keyframes ktblink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
   /* питання */
   .kt-q { max-width: 46rem; margin: 0 auto; }
@@ -65,7 +77,7 @@
   .kt-a.pick { background: var(--ink); color: #fff; transform: scale(.98); }
   .kt-a.pick b { background: var(--lime); color: var(--ink); }
   .kt-wait { display: grid; place-items: center; gap: 1rem; padding: 3rem 0; text-align: center; font-family: var(--display); font-weight: 700; }
-  .kt-wait svg { width: 9rem; animation: ktpulse 1s ease-in-out infinite; }
+  .kt-wait .kt-fan { animation: ktpulse 1.4s ease-in-out infinite; }
   @keyframes ktpulse { 50% { transform: scale(1.06); filter: drop-shadow(0 0 24px rgba(218, 247, 103, .9)); } }
   /* результат */
   .kt-res { --tx: var(--ink); }
@@ -112,9 +124,10 @@
 </style>
 </head>
 <body>
+
 <header class="shapka">
   <div class="wrap">
-    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір · Степанівка</small></span></a>
+    <a class="brand" href="index.html"><svg viewBox="-14 -14 128 128" aria-hidden="true"><rect x="-14" y="-14" width="128" height="128" rx="26" fill="#213BDA"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#FF8870" transform="rotate(90 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(180 50 50)"/><path d="M0 47V19A19 19 0 0 1 19 0H47V18H24A6 6 0 0 0 18 24V47Z" fill="#DAF767" transform="rotate(270 50 50)"/></svg><span><b>Повір у себе</b><small>молодіжний простір</small></span></a>
     <div class="shapka-r"><span id="acc-slot" data-svitlo></span><span id="menu-slot"></span></div>
   </div>
 </header>
@@ -123,19 +136,20 @@
 </main>
 <footer class="pidval">
   <div class="wrap">
-    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Степанівський ліцей · Степанівка, Сумщина</small></span>
+    <span><b>Молодіжний простір «Повір у себе»</b><br><small>Простір, де ідеї молоді стають справами</small></span>
     <a href="index.html">← На головну</a>
   </div>
 </footer>
-<script src="dani.js?v=20261214t5"></script>
-<script src="dosyagnennia.js?v=20261214t5"></script>
-<script src="dosyagnennia-znaky.js?v=20261214t5"></script>
-<script src="pashalky.js?v=20261214t5"></script>
-<script src="akaunt.js?v=20261214t5"></script>
-<script src="menu.js?v=20261214t5"></script>
-<script src="spilne.js?v=20261214t5"></script>
-<script src="qrcode.js?v=20261214t5"></script>
-<script src="khto-ty.js?v=20261214t5"></script>
+<script src="dani.js?v=20261214t6"></script>
+<script src="dosyagnennia.js?v=20261214t6"></script>
+<script src="dosyagnennia-znaky.js?v=20261214t6"></script>
+<script src="pashalky.js?v=20261214t6"></script>
+<script src="akaunt.js?v=20261214t6"></script>
+<script src="menu.js?v=20261214t6"></script>
+<script src="ruh.js?v=20261214t6"></script>
+<script src="spilne.js?v=20261214t6"></script>
+<script src="qrcode.js?v=20261214t6"></script>
+<script src="khto-ty.js?v=20261214t6"></script>
 <script>
 (function () {
 
