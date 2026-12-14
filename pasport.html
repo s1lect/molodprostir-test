@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="storinka.css?v=20261214t6">
+<link rel="stylesheet" href="storinka.css?v=20261214t7">
 <style>
   body { --bg: #0D1446; }
 
@@ -107,21 +107,23 @@
     <a href="index.html">← На головну</a>
   </div>
 </footer>
-<script src="dani.js?v=20261214t6"></script>
-<script src="dosyagnennia.js?v=20261214t6"></script>
-<script src="dosyagnennia-znaky.js?v=20261214t6"></script>
-<script src="pashalky.js?v=20261214t6"></script>
-<script src="akaunt.js?v=20261214t6"></script>
-<script src="menu.js?v=20261214t6"></script>
-<script src="ruh.js?v=20261214t6"></script>
-<script src="spilne.js?v=20261214t6"></script>
+<script src="dani.js?v=20261214t7"></script>
+<script src="dosyagnennia.js?v=20261214t7"></script>
+<script src="dosyagnennia-znaky.js?v=20261214t7"></script>
+<script src="pashalky.js?v=20261214t7"></script>
+<script src="akaunt.js?v=20261214t7"></script>
+<script src="menu.js?v=20261214t7"></script>
+<script src="ruh.js?v=20261214t7"></script>
+<script src="spilne.js?v=20261214t7"></script>
 <script>
 (function () {
 
   var el = S.el, AK = window.AKAUNT, A = window.DOSYAGNENNIA;
   var box = document.getElementById("ps");
   var TIER = { bronza: ["#E9A46A", "#8A4E24"], sriblo: ["#E6EBF5", "#8F9BB3"], zoloto: ["#FFD84D", "#C9900E"], platyna: ["#9FF3E6", "#4A9FD9"], legenda: ["#DAF767", "#FF8870"] };
-  var TYPY = { iskra: "Іскра", dusha: "Душа компанії", tvorets: "Творець", mozok: "Мозок операції", opora: "Опора", doslidnyk: "Дослідник" };
+  var TYPY = { iskra: "Іскра", dusha: "Душа компанії", tvorets: "Творець", mozok: "Мозок операції", opora: "Опора", doslidnyk: "Дослідник",
+    kapitan: "Капітан", holos: "Голос простору", myrotvorets: "Миротворець", tekhnomah: "Техномаг", enerhiia: "Енерджайзер", mriinyk: "Мрійник" };
+  var TEM = { iskra: "⚡", dusha: "🎉", tvorets: "🎨", mozok: "🧠", opora: "🤝", doslidnyk: "🧭", kapitan: "🚩", holos: "🎤", myrotvorets: "🕊️", tekhnomah: "💻", enerhiia: "🏃", mriinyk: "🌙" };
   var LOGO = document.querySelector(".brand svg").outerHTML;
   var q = new URLSearchParams(location.search).get("u");
   function dt(t) { return t ? new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }) : "—"; }
@@ -159,7 +161,7 @@
     L.appendChild(lv);
     var typ = own ? (function () { try { return localStorage.getItem("prostir-khto"); } catch (e) { return ""; } })() : "";
     var tl = el("a", "ps-type"); tl.href = "khto-ty.html";
-    if (typ && TYPY[typ]) tl.innerHTML = '<img src="img/khto-ty/' + typ + '.jpg" alt=""><span>Тип у просторі<b>' + TYPY[typ] + "</b></span>";
+    if (typ && TYPY[typ]) { tl.innerHTML = '<img src="img/khto-ty/' + typ + '.jpg" alt=""><span>Тип у просторі<b>' + TYPY[typ] + "</b></span>"; var ti = tl.querySelector("img"); ti.onerror = function () { var e = el("span", "", TEM[typ] || "✨"); e.style.fontSize = "1.8rem"; ti.replaceWith(e); }; }
     else tl.innerHTML = '<span style="font-size:1.8rem">❓</span><span>Тип у просторі<b>' + (own ? "Пройди тест «Хто ти?» →" : "Невідомий") + "</b></span>";
     if (own || typ) L.appendChild(tl);
     var nm = (u.imia || "").toUpperCase().replace(/[^A-ZА-ЯІЇЄҐ0-9]/g, "<");

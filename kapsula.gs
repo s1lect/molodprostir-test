@@ -49,7 +49,7 @@ var ARK_BAZHANNIA = "Бажання";
 var ARK_DOPOMOHA = "Пропозиції допомоги";
 var ARK_TEST = "Тест «Хто ти»";
 var ARK_ZAPROSHENNIA = "Запрошення";
-var TEST_TYPY = ["iskra", "dusha", "tvorets", "mozok", "opora", "doslidnyk"];
+var TEST_TYPY = ["iskra", "dusha", "tvorets", "mozok", "opora", "doslidnyk", "kapitan", "holos", "myrotvorets", "tekhnomah", "enerhiia", "mriinyk"];
 
 function tablytsia_() {
   var id = ENV === "test" ? TABLYTSIA_TEST : TABLYTSIA;
