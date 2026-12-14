@@ -40,7 +40,9 @@ var ARK_AKAUNTY = "Акаунти";
 var ARK_OS_ZNAKHIDKY = "Особисті знахідки";
 var AK_KOLONKY = ["id", "Логін", "Ім'я", "Сіль", "Хеш", "Створено", "Команда", "Особисті досягнення", "Останній вхід", "Токени", "Заблоковано", "Аватар", "Google"];
 // Вхід через Google: Client ID з Google Cloud (він публічний, не секрет). Пошту не зберігаємо, лише хеш внутрішнього номера Google.
-var GOOGLE_CLIENT_ID = "";
+var GOOGLE_CLIENT_ID = "1005480101298-kle5qqq9j5ptoh6lu6aa0blcnckmhdf9.apps.googleusercontent.com";
+// Адміни, які можуть входити в адмінку через Google (пошта лише порівнюється, ніде не зберігається)
+var ADMIN_POSHTY = ["povirusebe.space@gmail.com", "vladhov2003@gmail.com"];
 var ARK_PODII = "Події";
 var ARK_ZAPYSY = "Записи на події";
 var ARK_DOPYSY = "Дописи";
@@ -148,6 +150,7 @@ function doPost(e) {
   if (d.a === "dopomoha") return json_(dopomoha_(d));
   if (d.a === "avatar") return json_(avatar_(d.token, d.avatar));
   if (d.a === "google") return json_(google_(d));
+  if (d.a === "adminGoogle") return json_(adminGoogle_(d.idToken));
   if (d.a === "imia") return json_(zminytyImia_(d.token, d.imia));
   if (d.a === "test") return json_(testRezultat_(d));
   if (d.a === "zaproshennia") return json_(zaproshennia_(d));
@@ -160,7 +163,7 @@ function doPost(e) {
   if (d.a === "vyhid") return json_(vyhid_(d.token));
   if (d.a === "puls") return json_(puls_(d.token));
   if (d.a === "syncznahidky") { var us = poTokenu_(d.token); if (!us) return json_({ ok: false, message: "Увійдіть ще раз" }); osZnahidky_(us.id, d.ids || []); return json_(ya_(d.token)); }
-  if (!PAROL || String(d.parol || "") !== PAROL) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль" : "Пароль адміна ще не задано в Apps Script" }); }
+  if (!adminOk_(d.parol)) { Utilities.sleep(1000); return json_({ ok: false, message: PAROL ? "Неправильний пароль або вхід застарів" : "Пароль адміна ще не задано в Apps Script" }); }
   if (d.a === "admin") {
     return json_({ ok: true, zakryttia: ZAKRYTTIA, vidkryttia: VIDKRYTTIA, lysty: riadky_().map(function (l) { delete l.row; return l; }) });
   }
@@ -171,6 +174,8 @@ function doPost(e) {
   if (d.a === "podiiaVydalyty") return json_(vydalytyRiadok_(ARK_PODII, d.id));
   if (d.a === "dopysyAdmin") return json_(dopysyAdmin_());
   if (d.a === "dopysStatus") return json_(dopysStatus_(d.id, d.status));
+  if (d.a === "dopysRedahuvaty") return json_(dopysRedahuvaty_(d));
+  if (d.a === "dopysVydalyty") { var dv = vydalytyRiadok_(ARK_DOPYSY, d.id); C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia"); return json_(dv); }
   if (d.a === "bazhannia") return json_(zberehtyBazhannia_(d.bazhannia));
   if (d.a === "bazhanniaVydalyty") return json_(vydalytyRiadok_(ARK_BAZHANNIA, d.id));
   if (d.a === "podiiAdmin") return json_(podiiAdmin_());
@@ -851,10 +856,8 @@ function google_(d) {
   var tok = String(d.idToken || "");
   if (!GOOGLE_CLIENT_ID) return { ok: false, message: "Вхід через Google ще не налаштовано" };
   if (tok.length < 100) return { ok: false, message: "Google не передав дані входу" };
-  var r = UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(tok), { muteHttpExceptions: true });
-  if (r.getResponseCode() !== 200) return { ok: false, message: "Google не підтвердив вхід. Спробуйте ще раз" };
-  var p = JSON.parse(r.getContentText());
-  if (p.aud !== GOOGLE_CLIENT_ID || ["accounts.google.com", "https://accounts.google.com"].indexOf(p.iss) < 0 || +p.exp * 1000 < Date.now()) return { ok: false, message: "Вхід через Google не вдався" };
+  var p = googleToken_(tok);
+  if (!p) return { ok: false, message: "Google не підтвердив вхід. Спробуйте ще раз" };
   var gh = sha_("google|" + p.sub + "|povir-u-sebe");
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -937,4 +940,50 @@ function zberehtyStattiu_(b) {
     C_().remove("statti");
     return { ok: true, id: id };
   } finally { lock.releaseLock(); }
+}
+
+// Перевірка токена Google: повертає дані лише якщо він виданий саме для нашого сайту і ще дійсний
+function googleToken_(tok) {
+  tok = String(tok || "");
+  if (!GOOGLE_CLIENT_ID || tok.length < 100) return null;
+  var r = UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(tok), { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return null;
+  var p = JSON.parse(r.getContentText());
+  if (p.aud !== GOOGLE_CLIENT_ID || ["accounts.google.com", "https://accounts.google.com"].indexOf(p.iss) < 0 || +p.exp * 1000 < Date.now()) return null;
+  return p;
+}
+// Сесія адміна після входу через Google: «g1.пошта.термін.підпис», підпис — HMAC з паролем адміна
+function pidpys_(s) { return hex_(Utilities.computeHmacSha256Signature(s, PAROL || "x")).slice(0, 32); }
+function adminGoogle_(tok) {
+  if (!PAROL) return { ok: false, message: "Пароль адміна ще не задано в Apps Script" };
+  var p = googleToken_(tok);
+  if (!p) return { ok: false, message: "Google не підтвердив вхід" };
+  var email = String(p.email || "").toLowerCase();
+  if (String(p.email_verified) !== "true" || ADMIN_POSHTY.indexOf(email) < 0) return { ok: false, message: "Ця пошта не має доступу до адмінки" };
+  var termin = Date.now() + 30 * 864e5;
+  var body = Utilities.base64EncodeWebSafe(email) + "." + termin;
+  return { ok: true, sesiia: "g1." + body + "." + pidpys_(body), email: email };
+}
+function adminOk_(parol) {
+  parol = String(parol || "");
+  if (!PAROL) return false;
+  if (parol === PAROL) return true;
+  var m = parol.match(/^g1\.([A-Za-z0-9_=-]+)\.(\d+)\.([0-9a-f]{32})$/);
+  if (!m) return false;
+  var body = m[1] + "." + m[2];
+  if (+m[2] < Date.now() || pidpys_(body) !== m[3]) return false;
+  var email = Utilities.newBlob(Utilities.base64DecodeWebSafe(m[1])).getDataAsString().toLowerCase();
+  return ADMIN_POSHTY.indexOf(email) >= 0;
+}
+function dopysRedahuvaty_(d) {
+  var x = dopysyAll_().filter(function (q) { return q.id === String(d.id); })[0];
+  if (!x) return { ok: false, message: "Не знайдено" };
+  var tekst = String(d.tekst || "").trim();
+  if (tekst.length < 2) return { ok: false, message: "Текст не може бути порожнім" };
+  var sh = ark_(ARK_DOPYSY, DOP_KOLONKY);
+  sh.getRange(x.row, 3, 1, 1).setValue(klitynka_(tekst, x.typ === "podyaka" ? 600 : 1000));
+  sh.getRange(x.row, 4).setValue(klitynka_(d.vid, 60));
+  sh.getRange(x.row, 6, 1, 2).setValues([[klitynka_(d.kontakt, 120), klitynka_(d.kat, 30)]]);
+  C_().remove("dop_podyaka"); C_().remove("dop_ogoloshennia");
+  return { ok: true };
 }

@@ -35,6 +35,16 @@
   .login p { opacity: .8; margin: 0 0 1.4rem; }
   .login input { width: 100%; font: inherit; padding: .9rem 1.1rem; border-radius: 14px; border: 2px solid transparent; background: #fff; color: var(--ink); outline: none; }
   .login input:focus { border-color: var(--lime); }
+  .g-admin { display: flex; justify-content: center; min-height: 44px; margin-bottom: .4rem; }
+  .login .or { display: flex; align-items: center; gap: .8rem; margin: .8rem 0 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .login .or::before, .login .or::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .25); }
+  .xi .ed { display: grid; gap: .5rem; margin-top: .6rem; }
+  .xi .ed textarea, .xi .ed input { width: 100%; font: inherit; font-size: .95rem; padding: .6rem .8rem; border-radius: 12px; border: 2px solid transparent; background: #fff; color: var(--ink); }
+  .xi .ed textarea:focus, .xi .ed input:focus { outline: none; border-color: var(--lime); }
+  .xi .ed .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .xi .ed .acts2 { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .xi.gone { animation: gone .5s var(--ease) forwards; }
+  @keyframes gone { to { opacity: 0; transform: translateX(60px) scale(.9); } }
   .login .err { color: #FFB3A2; min-height: 1.5em; margin: .7rem 0 0; font-size: .92rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border: 0; border-radius: 999px; padding: .6rem 1rem; font-size: .95rem; font-weight: 600; transition: transform .2s var(--ease), filter .2s; }
   .btn:active { transform: scale(.96); }
@@ -203,8 +213,10 @@
   <form class="login" id="login" hidden>
     <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#DAF767" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
     <h1>Вхід для адміна</h1>
-    <p>Тут видно всі листи до капсули: схвалюйте ті, що мають з'явитися на сайті.</p>
-    <input type="password" id="pass" placeholder="Пароль адміна" autocomplete="current-password" required>
+    <p>Керування простором: капсула, подяки, оголошення, афіша, статті й учасники.</p>
+    <div id="g-admin" class="g-admin"></div>
+    <div class="or" id="g-or" hidden>або паролем</div>
+    <input type="password" id="pass" placeholder="Пароль адміна" autocomplete="current-password">
     <button class="btn btn-ok" type="submit" id="go">Увійти</button>
     <p class="err" id="err" role="alert"></p>
   </form>
@@ -264,7 +276,7 @@
   </section>
 
   <section id="dop-app" hidden>
-    <p class="dos-intro">Подяки для <a href="stina.html">стіни подяк</a> і оголошення для <a href="doshka.html">дошки Степанівки</a>. На сайті з'являються тільки схвалені.</p>
+    <p class="dos-intro">Подяки для <a href="stina.html">стіни подяк</a> і оголошення для <a href="doshka.html">дошки Степанівки</a>. На сайті з'являються тільки схвалені. Кожен допис можна змінити (виправити помилку, прибрати зайве) або видалити назавжди. Коли ви увійшли сюди, ті самі кнопки з'являються й прямо на сторінках стіни та дошки.</p>
     <div class="ak-bar"><div class="tabs" id="dop-tabs"><button type="button" data-t="очікує" aria-pressed="true">На перевірці</button><button type="button" data-t="схвалено" aria-pressed="false">Схвалені</button><button type="button" data-t="відхилено" aria-pressed="false">Відхилені</button></div><button class="ghost" type="button" id="dop-ref">Оновити</button></div>
     <ul class="xlist" id="dop-list"></ul>
   </section>
@@ -321,10 +333,10 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="undo">Скасувати</button></div>
 
-<script src="tekst.js?v=20261215t9"></script>
-<script src="dani.js?v=20261215t9"></script>
-<script src="dosyagnennia.js?v=20261215t9"></script>
-<script src="dosyagnennia-znaky.js?v=20261215t9"></script>
+<script src="tekst.js?v=20261215t10"></script>
+<script src="dani.js?v=20261215t10"></script>
+<script src="dosyagnennia.js?v=20261215t10"></script>
+<script src="dosyagnennia-znaky.js?v=20261215t10"></script>
 <script>
 (function () {
   var K = (window.DANI || {}).kapsula || {};
@@ -527,8 +539,29 @@
       else if (target) toast(target === "схвалено" ? "Цей лист уже в капсулі ✨" : "Цей лист уже відхилено");
     }
   }
+  // Вхід адміна через Google (лише povirusebe.space@gmail.com і vladhov2003@gmail.com)
+  (function () {
+    var GID = String((window.DANI || {}).google_client_id || "").trim();
+    if (!GID || demo) return;
+    var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = function () {
+      google.accounts.id.initialize({ client_id: GID, ux_mode: "popup", callback: function (r) {
+        $("err").textContent = "Перевіряю…";
+        fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ a: "adminGoogle", idToken: r.credential }) })
+          .then(function (x) { return x.json(); }).then(function (j) {
+            if (!j || !j.ok) { $("err").textContent = (j && j.message) || "Не вдалося увійти"; return; }
+            pass = j.sesiia; $("err").textContent = "";
+            load(false).then(function (ok) { if (ok) savePass(pass); });
+          }).catch(function () { $("err").textContent = "Немає зв'язку з сервером"; });
+      } });
+      google.accounts.id.renderButton($("g-admin"), { theme: "filled_black", size: "large", shape: "pill", text: "signin_with", locale: "uk", width: 300 });
+      $("g-or").hidden = false;
+    };
+    document.head.appendChild(sc);
+  })();
   $("login").addEventListener("submit", function (e) {
     e.preventDefault();
+    if (!$("pass").value) { $("err").textContent = "Введіть пароль або увійдіть через Google"; return; }
     pass = $("pass").value;
     $("go").disabled = true; $("err").textContent = "";
     load(false).then(function (ok) {
@@ -807,6 +840,34 @@
       if (d.status !== "схвалено") { var ok = el("button", "ok", "Показати на сайті"); ok.type = "button"; ok.addEventListener("click", function () { setS("схвалено", d.typ === "podyaka" ? "Подяка на стіні 💛" : "Оголошення на дошці 📌"); }); ac.appendChild(ok); }
       if (d.status !== "відхилено") { var no = el("button", "no", "Відхилити"); no.type = "button"; no.addEventListener("click", function () { setS("відхилено", "Допис відхилено"); }); ac.appendChild(no); }
       if (d.status !== "очікує") { var bk = el("button", "", "На перевірку"); bk.type = "button"; bk.addEventListener("click", function () { setS("очікує", "Повернуто на перевірку"); }); ac.appendChild(bk); }
+      var edb = el("button", "", "✏️ Змінити"); edb.type = "button";
+      edb.addEventListener("click", function () {
+        if (t.querySelector(".ed")) return;
+        var f = el("form", "ed");
+        var ta = el("textarea"); ta.rows = 4; ta.value = d.tekst; ta.maxLength = d.typ === "podyaka" ? 600 : 1000; f.appendChild(ta);
+        var r2 = el("div", "row2");
+        var iv = el("input"); iv.placeholder = "Підпис"; iv.value = d.vid; iv.maxLength = 60; r2.appendChild(iv);
+        var ik = el("input"); ik.placeholder = d.typ === "podyaka" ? "Кому" : "Категорія"; ik.value = d.kat; ik.maxLength = 30; r2.appendChild(ik);
+        f.appendChild(r2);
+        var ic = null; if (d.typ !== "podyaka") { ic = el("input"); ic.placeholder = "Контакт"; ic.value = d.kontakt; ic.maxLength = 120; f.appendChild(ic); }
+        var a2 = el("div", "acts2"), sv = el("button", "ok", "Зберегти"), cn = el("button", "", "Скасувати"); sv.type = "submit"; cn.type = "button";
+        cn.addEventListener("click", function () { f.remove(); }); a2.appendChild(sv); a2.appendChild(cn); f.appendChild(a2);
+        f.addEventListener("submit", function (ev) {
+          ev.preventDefault(); sv.disabled = true;
+          var upd = { a: "dopysRedahuvaty", id: d.id, tekst: ta.value.trim(), vid: iv.value.trim(), kat: ik.value.trim(), kontakt: ic ? ic.value.trim() : d.kontakt };
+          call(upd).then(function (j) { if (!j || !j.ok) throw new Error((j && j.message) || ""); d.tekst = upd.tekst; d.vid = upd.vid; d.kat = upd.kat; d.kontakt = upd.kontakt; renderDop(); toast("Допис оновлено ✓"); })
+            .catch(function (er) { sv.disabled = false; toast("Не вдалося зберегти" + (er && er.message ? ": " + er.message : "")); });
+        });
+        t.appendChild(f); ta.focus();
+      });
+      var dlb = el("button", "no", "🗑 Видалити"); dlb.type = "button";
+      dlb.addEventListener("click", function () {
+        if (dlb.dataset.sure !== "1") { dlb.dataset.sure = "1"; dlb.textContent = "Точно видалити?"; setTimeout(function () { dlb.dataset.sure = ""; dlb.textContent = "🗑 Видалити"; }, 4000); return; }
+        li.classList.add("gone");
+        call({ a: "dopysVydalyty", id: d.id }).then(function (j) { if (!j || !j.ok) throw 0; dopList = dopList.filter(function (x) { return x.id !== d.id; }); setTimeout(renderDop, 450); toast("Допис видалено назавжди"); })
+          .catch(function () { li.classList.remove("gone"); toast("Не вдалося видалити"); });
+      });
+      ac.appendChild(edb); ac.appendChild(dlb);
       li.appendChild(ac);
       ul.appendChild(li);
     });
