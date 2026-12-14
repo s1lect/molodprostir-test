@@ -14,13 +14,14 @@
       ["Правила", a("#pravyla"), "scroll"], ["Анкети", a("#ankety"), "clipboard-list"], ["Контакти", a("#kontakty"), "phone"]] },
     { t: "Життя простору", c: "#8FE0C6", items: [
       ["Афіша подій", "afisha.html", "ticket"], ["Капсула часу", a("#kapsula"), "hourglass"],
-      ["Досягнення", "dosyagnennia.html", "trophy"], ["Рейтинг учасників", "dosyagnennia.html#reityng", "chart-bar"]] },
+      ["Досягнення", "dosyagnennia.html", "trophy"], ["Рейтинг учасників", "dosyagnennia.html#reityng", "chart-bar"],
+      ["Тест «Хто ти в просторі?»", "khto-ty.html", "sparkles"]] },
     { t: "Громада", c: "#FF8FB0", items: [
       ["Стіна подяк", "stina.html", "heart-handshake"], ["Дошка оголошень Степанівки", "doshka.html", "megaphone"],
       ["Список бажань простору", "bazhannia.html", "gift"], ["Партнерам", "partnery.html", "handshake"]] },
     { t: "Скоро на сайті", c: "#DAF767", items: [
       ["Віртуальна екскурсія", "ekskursiia.html", "rotate-3d", 1], ["3D-мапа Степанівки", "", "map", 1],
-      ["Медіакуток", "", "newspaper", 1], ["Тест «Хто ти в просторі?»", "", "sparkles", 1]] }
+      ["Медіакуток", "", "newspaper", 1]] }
   ];
   var css = document.createElement("style");
   css.textContent = [

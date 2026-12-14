@@ -45,6 +45,9 @@ var ARK_DOPYSY = "Дописи";
 var ARK_SERDECHKA = "Сердечка";
 var ARK_BAZHANNIA = "Бажання";
 var ARK_DOPOMOHA = "Пропозиції допомоги";
+var ARK_TEST = "Тест «Хто ти»";
+var ARK_ZAPROSHENNIA = "Запрошення";
+var TEST_TYPY = ["iskra", "dusha", "tvorets", "mozok", "opora", "doslidnyk"];
 
 function tablytsia_() {
   var id = ENV === "test" ? TABLYTSIA_TEST : TABLYTSIA;
@@ -115,6 +118,7 @@ function doGet(e) {
   if (a === "podii") return json_(podii_());
   if (a === "dopysy") return json_(dopysy_(e.parameter.typ));
   if (a === "bazhannia") return json_(bazhannia_());
+  if (a === "test") return json_(testStat_(e.parameter.r));
   if (a === "dos") return json_(dos_());
   if (a === "onlain") return json_(onlain_());
   if (a === "reityng") return json_(reityng_());
@@ -140,6 +144,8 @@ function doPost(e) {
   if (d.a === "serdechko") return json_(serdechko_(d.prystrii, d.id));
   if (d.a === "dopomoha") return json_(dopomoha_(d));
   if (d.a === "avatar") return json_(avatar_(d.token, d.avatar));
+  if (d.a === "test") return json_(testRezultat_(d));
+  if (d.a === "zaproshennia") return json_(zaproshennia_(d));
   if (d.a === "lyst") return json_(novyi_(d));
   if (d.a === "vizyt") return json_(vizyt_(d.prystrii));
   if (d.a === "znahidka") { var zr = znahidka_(d.prystrii, d.id); if (zr.ok && d.token) { var ua = poTokenu_(d.token); if (ua) osZnahidky_(ua.id, [d.id]); } return json_(zr); }
@@ -778,3 +784,55 @@ var TESTOVI = [
   { typ: "Мрія", tekst: "аааааааааа ааа", vid: "" },
   { typ: "Лист собі", tekst: "Хто це читає, той лох 🤡", vid: "Тест" }
 ];
+
+
+// ---------- ТЕСТ «ХТО ТИ В ПРОСТОРІ?» І ЗАПРОШЕННЯ ----------
+// Результати тесту рахуються по пристрою (без імен), запрошення: хто чиїм посиланням прийшов на сайт.
+function testRezultat_(d) {
+  if (!prystriiOk_(d.prystrii) || TEST_TYPY.indexOf(d.typ) < 0) return { ok: false };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_TEST, ["Пристрій", "Результат", "Коли"]);
+    var f = sh.getRange("A:A").createTextFinder(d.prystrii).matchEntireCell(true).findNext();
+    if (f) sh.getRange(f.getRow(), 2, 1, 2).setValues([[d.typ, new Date()]]);
+    else sh.appendRow([d.prystrii, d.typ, new Date()]);
+    C_().remove("teststat");
+  } finally { lock.releaseLock(); }
+  return testStat_(d.prystrii);
+}
+function zaproshennia_(d) {
+  var r = String(d.r || ""), p = String(d.prystrii || "");
+  if (!prystriiOk_(r) || !prystriiOk_(p) || r === p) return { ok: false };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = ark_(ARK_ZAPROSHENNIA, ["Ключ", "Хто запросив", "Новий гість", "Коли"]);
+    var k = r + "|" + p;
+    var f = sh.getRange("A:A").createTextFinder(k).matchEntireCell(true).findNext();
+    if (!f) {
+      // гість, який уже когось запрошував, сам не рахується як новий
+      var vzhe = sh.getRange("B:B").createTextFinder(p).matchEntireCell(true).findNext();
+      if (vzhe) return { ok: true, novyi: false };
+      sh.appendRow([k, r, p, new Date()]);
+    }
+    return { ok: true, novyi: !f };
+  } finally { lock.releaseLock(); }
+}
+function testStat_(r) {
+  var c = C_().get("teststat"), base;
+  if (c) base = JSON.parse(c);
+  else {
+    var sh = ark_(ARK_TEST, ["Пристрій", "Результат", "Коли"]), typy = {}, vsogo = 0;
+    TEST_TYPY.forEach(function (t) { typy[t] = 0; });
+    if (sh.getLastRow() > 1) sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().forEach(function (x) { if (typy[x[0]] != null) { typy[x[0]]++; vsogo++; } });
+    base = { typy: typy, vsogo: vsogo };
+    C_().put("teststat", JSON.stringify(base), 60);
+  }
+  var o = { ok: true, typy: base.typy, vsogo: base.vsogo, pryvely: 0 };
+  if (prystriiOk_(r)) {
+    var z = ark_(ARK_ZAPROSHENNIA, ["Ключ", "Хто запросив", "Новий гість", "Коли"]);
+    if (z.getLastRow() > 1) o.pryvely = z.getRange(2, 2, z.getLastRow() - 1, 1).getValues().filter(function (x) { return x[0] === r; }).length;
+  }
+  return o;
+}
