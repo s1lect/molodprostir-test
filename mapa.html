@@ -129,17 +129,10 @@
         map.setPaintProperty(bl.id, "fill-extrusion-color", ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 6], 0, "#DCE3FB", 8, "#B4C0FF", 20, "#8496FF", 40, "#2B3FD6"]);
         map.setPaintProperty(bl.id, "fill-extrusion-opacity", .92);
         map.setLayerZoomRange(bl.id, 13, 24);
-        // підсвітка будівлі простору
-        map.once("idle", function () {
-          var pt = map.project([HOME.lng, HOME.lat]);
-          var f = map.queryRenderedFeatures([[pt.x - 25, pt.y - 25], [pt.x + 25, pt.y + 25]], { layers: [bl.id] })[0];
-          if (f && f.id != null) {
-            var lay = JSON.parse(JSON.stringify(bl)); lay.id = "prostir-bud"; lay.filter = ["==", ["id"], f.id];
-            lay.paint = { "fill-extrusion-color": "#DAF767", "fill-extrusion-height": ["+", ["coalesce", ["get", "render_height"], 8], 1], "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": 1 };
-            try { map.addLayer(lay); } catch (e) {}
-          }
-        });
       }
+      // світле коло навколо простору
+      map.addSource("prostir", { type: "geojson", data: { type: "Feature", geometry: { type: "Point", coordinates: [HOME.lng, HOME.lat] } } });
+      map.addLayer({ id: "prostir-glow", type: "circle", source: "prostir", paint: { "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 12, 8, 18, 260], "circle-color": "#DAF767", "circle-opacity": .28, "circle-blur": .6, "circle-pitch-alignment": "map" } });
       TOCHKY.forEach(function (t, i) {
         var m = document.createElement("div"); m.className = "pin" + (t.golovna ? " main" : ""); m.style.setProperty("--c", t.kolir || "#FFC93C");
         var s = document.createElement("span"); s.textContent = t.emoji || "📍"; m.appendChild(s);
