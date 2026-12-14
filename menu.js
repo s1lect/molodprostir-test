@@ -15,13 +15,13 @@
     { t: "Життя простору", c: "#8FE0C6", items: [
       ["Афіша подій", "afisha.html", "ticket"], ["Капсула часу", a("#kapsula"), "hourglass"],
       ["Досягнення", "dosyagnennia.html", "trophy"], ["Рейтинг учасників", "dosyagnennia.html#reityng", "chart-bar"],
-      ["Тест «Хто ти в просторі?»", "khto-ty.html", "sparkles"]] },
+      ["Тест «Хто ти в просторі?»", "khto-ty.html", "sparkles"], ["Паспорт учасника", "pasport.html", "scroll"]] },
     { t: "Громада", c: "#FF8FB0", items: [
       ["Стіна подяк", "stina.html", "heart-handshake"], ["Дошка оголошень Степанівки", "doshka.html", "megaphone"],
       ["Список бажань простору", "bazhannia.html", "gift"], ["Партнерам", "partnery.html", "handshake"]] },
-    { t: "Скоро на сайті", c: "#DAF767", items: [
-      ["Віртуальна екскурсія", "ekskursiia.html", "rotate-3d", 1], ["3D-мапа Степанівки", "", "map", 1],
-      ["Медіакуток", "", "newspaper", 1]] }
+    { t: "Відкривай", c: "#DAF767", items: [
+      ["3D-мапа Степанівки", "mapa.html", "map"], ["Медіакуток", "media.html", "newspaper"],
+      ["Віртуальна екскурсія", "ekskursiia.html", "rotate-3d", 1]] }
   ];
   var css = document.createElement("style");
   css.textContent = [

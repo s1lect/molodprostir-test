@@ -38,6 +38,21 @@
       tut: "Квести, екскурсії, обміни з іншими громадами", para: "tvorets" }
   };
   var ORDER = ["iskra", "dusha", "tvorets", "mozok", "opora", "doslidnyk"];
+  // Намальовані картки (1080×1920) з білим квадратом на грудях: туди вставляється справжній QR.
+  // kv — квадрат [x, y, ширина, висота], verh — до якої висоти можна писати текст, svitlyi — білий текст.
+  var KARTY = {
+    iskra: [1, 2, 3, 4].map(function (n) { return "img/khto-ty/karta-iskra-" + n + ".jpg"; }),
+    dusha: ["img/khto-ty/karta-dusha-1.jpg"], tvorets: ["img/khto-ty/karta-tvorets-1.jpg"],
+    mozok: ["img/khto-ty/karta-mozok-1.jpg"], doslidnyk: ["img/khto-ty/karta-doslidnyk-1.jpg"],
+    opora: ["img/khto-ty/karta-opora-1.jpg"]
+  };
+  var KV = [338, 1281, 400, 401], KV_OSOBLYVI = { "img/khto-ty/karta-opora-1.jpg": [342, 1252, 396, 414] };
+  function kartaDlia(typ) {
+    var k = KARTY[typ]; if (!k) return "";
+    var i = +(get("prostir-khto-v") || -1);
+    if (!(i >= 0 && i < k.length)) { i = Math.floor(Math.random() * k.length); set("prostir-khto-v", String(i)); }
+    return k[i];
+  }
   var Q = [
     { p: "П'ятниця, уроки закінчилися. Ти…", a: ["Вже придумав(-ла), куди всім піти", "Пишу в чат: «Гуляємо?»", "Беру навушники і скетчбук", "Розбираюсь, як працює нова гра", "Питаю, кому допомогти з домашкою", "Іду туди, де ще не був(-ла)"] },
     { p: "У просторі готують свято. Яку роль береш?", a: ["Придумати концепцію, щоб усі сказали «вау»", "Ведучий(-а) і запрошення гостей", "Декор, плакати, фотозона", "План, таблиця завдань, бюджет", "Принести, розставити, прибрати, щоб усе було", "Дізнатися, як таке роблять в інших громадах"] },
@@ -157,7 +172,7 @@
     s.style.setProperty("--c", t.c); s.style.setProperty("--c2", t.c2); s.style.setProperty("--tx", t.tekst);
     var hero = el("div", "kt-hero");
     var av = el("div", "kt-big");
-    var img = new Image(); img.alt = ""; img.onload = function () { av.innerHTML = ""; av.appendChild(img); av.classList.add("img"); }; img.src = "img/khto-ty/" + typ + ".png";
+    var img = new Image(); img.alt = ""; img.onload = function () { av.innerHTML = ""; av.appendChild(img); av.classList.add("img"); }; img.src = "img/khto-ty/" + typ + ".jpg";
     av.textContent = t.emoji;
     hero.appendChild(av);
     var tx = el("div");
@@ -272,9 +287,11 @@
     var t = T[typ];
     var fonts = ["900 120px Unbounded", "700 40px Unbounded", "500 40px 'Golos Text'", "700 40px 'Golos Text'", "700 60px Caveat"];
     var ready = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f, "ЯхтоІїє"); })).catch(function () {}) : Promise.resolve();
-    var art = new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = "img/khto-ty/" + typ + ".png"; });
-    return Promise.all([ready, art]).then(function (r) {
+    function load(src) { return new Promise(function (res) { if (!src) return res(null); var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+    var art = load("img/khto-ty/" + typ + ".jpg"), karta = load(kartaDlia(typ));
+    return Promise.all([ready, art, karta]).then(function (r) {
       var im = r[1], x = cv.getContext("2d"), W = 1080, H = 1920;
+      if (r[2]) return drawArt(x, r[2], t, link, KV_OSOBLYVI[kartaDlia(typ)] || KV);
       var dark = t.tekst === "#FFFFFF";
       // фон
       var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, t.c); g.addColorStop(1, t.c2);
@@ -359,6 +376,47 @@
       x.fillText(location.host.replace(/^www\./, ""), fx, qy + qs + pad * 2 + 46);
       x.textAlign = "left";
     });
+  }
+
+  // Картка з намальованим персонажем
+  function drawArt(x, art, t, link, kv) {
+    var W = 1080;
+    x.drawImage(art, 0, 0, 1080, 1920);
+    var light = t.tekst === "#FFFFFF", ink = light ? "#FFFFFF" : "#1B2559";
+    // м'яка підкладка під текст, щоб читався на будь-якому фоні
+    var g = x.createLinearGradient(0, 0, 0, 640);
+    g.addColorStop(0, light ? "rgba(13,20,70,.28)" : "rgba(255,255,255,.22)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, 640);
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    // шапка
+    x.font = "700 32px Unbounded"; var hw = x.measureText("Повір у себе").width, lw = 64, gap = 18, tot = lw + gap + hw, sx = (W - tot) / 2;
+    x.fillStyle = "#1B2559"; rr(x, sx, 150, lw, lw, 16); x.fill(); logo(x, sx + 9, 159, 46);
+    x.fillStyle = ink; x.textAlign = "left"; x.fillText("Повір у себе", sx + lw + gap, 194); x.textAlign = "center";
+    // «Я в просторі —» і назва
+    x.font = "700 62px Caveat"; x.fillText("Я в просторі —", W / 2, 300);
+    var size = 120; x.font = "900 " + size + "px Unbounded";
+    var lines = wrap(x, t.nazva, 960);
+    if (lines.length > 1) { size = 96; x.font = "900 " + size + "px Unbounded"; lines = wrap(x, t.nazva, 960); }
+    while (lines.some(function (l) { return x.measureText(l).width > 980; }) && size > 60) { size -= 6; x.font = "900 " + size + "px Unbounded"; }
+    var y = 300;
+    x.shadowColor = light ? "rgba(13,20,70,.35)" : "rgba(255,255,255,.35)"; x.shadowBlur = 18;
+    lines.forEach(function (l) { y += Math.round(size * 1.02); x.fillText(l, W / 2, y); });
+    x.shadowBlur = 0;
+    // гасло
+    x.font = "600 36px 'Golos Text'"; var sl = wrap(x, t.slogan, 900);
+    y += 56; sl.forEach(function (l, i) { x.fillText(l, W / 2, y + i * 46); });
+    // справжній QR у білому квадраті
+    var q = kv, pad = 30;
+    x.fillStyle = "#fff"; rr(x, q[0] - 4, q[1] - 4, q[2] + 8, q[3] + 8, 46); x.fill();
+    var qs = Math.min(q[2], q[3]) - pad * 2;
+    qrDots(x, link, q[0] + (q[2] - qs) / 2, q[1] + (q[3] - qs) / 2, qs, "#1B2559");
+    var cx = q[0] + q[2] / 2, cy = q[1] + q[3] / 2;
+    x.fillStyle = "#fff"; rr(x, cx - 38, cy - 38, 76, 76, 18); x.fill();
+    x.fillStyle = "#1B2559"; rr(x, cx - 32, cy - 32, 64, 64, 15); x.fill(); logo(x, cx - 24, cy - 24, 48);
+    // підпис під квадратом
+    x.font = "700 30px Unbounded"; x.fillStyle = "#fff"; x.shadowColor = "rgba(13,20,70,.6)"; x.shadowBlur = 12;
+    x.fillText("А хто ти? Скануй 👀", W / 2, q[1] + q[3] + 62);
+    x.shadowBlur = 0; x.textAlign = "left";
   }
 
   start();

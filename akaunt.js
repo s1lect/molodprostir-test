@@ -135,6 +135,15 @@
     ".acc-steps i{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.15)}",
     ".acc-steps i.on{background:#DAF767}",
     "@media (max-width:560px){.acc-modal{place-items:end stretch;padding:0}.acc-card{width:100%;border-radius:26px 26px 0 0;max-height:92vh;padding:1.4rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));transform:translateY(100%)}.acc-modal.on .acc-card{transform:none}.acc-card h2{font-size:1.25rem}.acc-f input{font-size:16px}}",
+    ".acc-gbox{display:flex;justify-content:center;min-height:44px;margin:.2rem 0 .3rem}",
+    ".acc-g{display:flex;justify-content:center;width:100%}.acc-g.off{font-size:.85rem;opacity:.7;text-align:center}",
+    ".acc-or{display:flex;align-items:center;gap:.8rem;margin:.6rem 0 1rem;font-size:.8rem;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.08em}",
+    ".acc-or::before,.acc-or::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.25)}",
+    ".acc-nm{display:grid;gap:.35rem;margin:.2rem 0 .4rem;font-size:.85rem;font-weight:600}",
+    ".acc-nm input{font:inherit;font-weight:500;padding:.75rem 1rem;border-radius:14px;border:2px solid transparent;background:#fff;color:#1B2559;outline:none}",
+    ".acc-nm input:focus{border-color:#DAF767}",
+    ".acc-more{display:block;margin-top:.9rem;text-align:center;color:#DAF767;font-weight:600;font-size:.9rem}",
+    ".acc-link{display:grid;gap:.5rem;justify-items:center;margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14)}.acc-link small{opacity:.75}",
     ".acc-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1rem;background:rgba(8,12,46,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s ease;font-family:'Golos Text','Segoe UI',Arial,sans-serif}",
     ".acc-modal.on{opacity:1}",
     ".acc-card{position:relative;width:min(27rem,100%);max-height:calc(100vh - 2rem);overflow:auto;padding:1.8rem 1.6rem 1.5rem;border-radius:28px;color:#fff;background:radial-gradient(28rem 18rem at 100% 0%,rgba(43,63,214,.75),transparent 70%),radial-gradient(20rem 14rem at 0% 100%,rgba(255,136,112,.2),transparent 70%),#0D1446;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12) inset;transform:translateY(18px) scale(.97);transition:transform .5s cubic-bezier(.2,.8,.2,1)}",
@@ -240,6 +249,36 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (modal) modal.classList.add("on"); }); });
     if (view === "ya" && ya) drawMe(card); else drawAuth(card, view === "reiestratsiia" ? "reiestratsiia" : "vhid");
   }
+  /* ----- Вхід через Google (Google Identity Services) ----- */
+  var GID = String(D.google_client_id || "").trim(), gisP = null;
+  function gis() {
+    if (!gisP) gisP = new Promise(function (res, rej) {
+      if (window.google && google.accounts && google.accounts.id) return res();
+      var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+      sc.onload = function () { res(); }; sc.onerror = function () { gisP = null; rej(); };
+      document.head.appendChild(sc);
+    });
+    return gisP;
+  }
+  var gisCb = null;
+  function googleButton(box, text, onDone, onErr) {
+    if (!GID) return false;
+    var slot = el("div", "acc-g"); box.appendChild(slot);
+    var w = Math.max(220, Math.min(380, Math.round(box.getBoundingClientRect().width || 320)));
+    gis().then(function () {
+      gisCb = function (resp) {
+        onErr("");
+        post({ a: "google", idToken: resp.credential, token: token || "", ids: localFinds() }).then(function (j) {
+          if (!j || !j.ok) { onErr((j && j.message) || "Не вдалося увійти через Google"); return; }
+          onDone(j);
+        });
+      };
+      if (!gis.inited) { google.accounts.id.initialize({ client_id: GID, callback: function (r) { gisCb && gisCb(r); }, ux_mode: "popup", itp_support: true }); gis.inited = true; }
+      google.accounts.id.renderButton(slot, { theme: "filled_black", size: "large", shape: "pill", text: text, locale: "uk", width: w, logo_alignment: "left" });
+    }).catch(function () { slot.textContent = "Google зараз недоступний. Увійдіть за логіном і паролем."; slot.className = "acc-g off"; });
+    return true;
+  }
+
   function drawAuth(card, mode) {
     while (card.childNodes.length > 1) card.removeChild(card.lastChild);
     card.insertAdjacentHTML("beforeend", LOGO);
@@ -253,6 +292,16 @@
       tabs.appendChild(b);
     });
     card.appendChild(tabs);
+    var gerr = el("p", "acc-err"); gerr.setAttribute("role", "alert");
+    var gbox = el("div", "acc-gbox");
+    if (googleButton(gbox, mode === "vhid" ? "signin_with" : "signup_with", function (j) {
+      setYa(j.token, j.ya); sync(); startPulse();
+      if (j.novyi) { drawAvatarStep(card, true); if (window.PASHALKY && window.PASHALKY.toast) window.PASHALKY.toast(A.osobysti[0], "Ласкаво просимо до простору!"); }
+      else drawMe(card, false);
+    }, function (m) { gerr.textContent = m; })) {
+      card.appendChild(gbox); card.appendChild(gerr);
+      card.appendChild(el("div", "acc-or", "або за логіном"));
+    }
     var f = el("form", "acc-f"); f.noValidate = true;
     function field(name, label, hint, type, ac) {
       var l = el("label"); l.appendChild(el("span", "", label));
@@ -295,7 +344,7 @@
       });
     });
     card.appendChild(f);
-    card.appendChild(el("p", "acc-note", "Ми не просимо пошту чи телефон. Запам'ятайте пароль: якщо забудете, його скине команда простору."));
+    card.appendChild(el("p", "acc-note", GID ? "Через Google ми беремо лише ваше ім'я. Пошту й телефон не зберігаємо. Якщо входите за паролем і забудете його, пароль скине команда простору." : "Ми не просимо пошту чи телефон. Запам'ятайте пароль: якщо забудете, його скине команда простору."));
     setTimeout(function () { login.focus(); }, 80);
   }
   function drawAvatarStep(card, fresh) {
@@ -303,6 +352,9 @@
     if (fresh) { var stp = el("div", "acc-steps"); stp.innerHTML = '<i class="on"></i><i class="on"></i>'; card.appendChild(stp); }
     card.appendChild(el("h2", "", fresh ? "Оберіть свою аватарку" : "Ваша аватарка"));
     card.appendChild(el("p", "sub", fresh ? "Акаунт створено! 🎉 Тепер зробіть аватарку: її побачать у рейтингу та на афіші." : "Оберіть символ, колір і форму."));
+    var nl = el("label", "acc-nm"); nl.appendChild(el("span", "", "Ім'я на сайті"));
+    var ni = el("input"); ni.value = (ya && ya.imia) || ""; ni.maxLength = 30; ni.autocomplete = "nickname"; nl.appendChild(ni);
+    card.appendChild(nl);
     var box = el("div");
     var getSt = pickAvatar(box, ya && ya.avatar);
     card.appendChild(box);
@@ -312,7 +364,9 @@
     later.addEventListener("click", function () { drawMe(card, fresh); });
     save.addEventListener("click", function () {
       save.disabled = true; save.textContent = "Зберігаємо…";
-      post({ a: "avatar", token: token, avatar: getSt() }).then(function (j) {
+      var nm = ni.value.trim().replace(/\s+/g, " ");
+      var pImia = nm && ya && nm !== ya.imia ? post({ a: "imia", token: token, imia: nm }) : Promise.resolve(null);
+      pImia.then(function (q) { if (q && !q.ok) throw new Error(q.message || ""); return post({ a: "avatar", token: token, avatar: getSt() }); }).catch(function (e) { return { ok: false, message: e && e.message }; }).then(function (j) {
         save.disabled = false; save.textContent = "Зберегти аватарку";
         if (j && j.ok && j.ya) { ya = j.ya; set("prostir-ya", JSON.stringify(ya)); emit(); drawMe(card, fresh); }
         else { var er = card.querySelector(".acc-err") || el("p", "acc-err"); er.textContent = (j && j.message) || "Не вдалося зберегти"; card.appendChild(er); }
@@ -343,12 +397,20 @@
     lv.appendChild(el("small", "", st.baly + " " + pl(st.baly, "бал", "бали", "балів") + (st.do ? " · до звання «" + zvannia(st.riven + 1) + "» ще " + (st.do - st.baly) : " · найвище звання!") + " · " + st.got + " з " + st.vsogo + " досягнень"));
     card.appendChild(lv);
     var acts = el("div", "acc-acts");
-    var a = el("a", "", "Мої досягнення"); a.href = "dosyagnennia.html#profil";
-    a.addEventListener("click", function () { if (/dosyagnennia\.html$/.test(location.pathname)) { close(); location.hash = "profil"; window.dispatchEvent(new HashChangeEvent("hashchange")); } });
+    var a = el("a", "", "Мій паспорт"); a.href = "pasport.html";
+    a.addEventListener("click", function () { if (/pasport\.html$/.test(location.pathname)) close(); });
     var out = el("button", "", "Вийти"); out.type = "button";
     out.addEventListener("click", function () { post({ a: "vyhid", token: token }); setYa("", null); close(); });
     acts.appendChild(a); acts.appendChild(out);
     card.appendChild(acts);
+    var more = el("a", "acc-more", "Усі досягнення і рейтинг →"); more.href = "dosyagnennia.html#profil"; card.appendChild(more);
+    if (GID && !ya.google) {
+      var gl = el("div", "acc-link"); gl.appendChild(el("small", "", "Прив'яжіть Google, щоб входити в один дотик:"));
+      var ge = el("p", "acc-err");
+      card.appendChild(gl);
+      googleButton(gl, "continue_with", function (j) { setYa(j.token, j.ya); drawMe(card, false); }, function (m) { ge.textContent = m; });
+      card.appendChild(ge);
+    }
   }
 
   /* ----- Синхронізація, пульс «онлайн» ----- */
